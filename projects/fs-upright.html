@@ -117,10 +117,70 @@
 
     <section class="detail-section">
       <h2>Other work on the car</h2>
+
+      <h3 class="subsection-title">Driver ergonomics and seat position</h3>
+      <p>I set the driver position around the Formula Student rules. With the PERCY driver template in SolidWorks, I tried different seat positions, checked head clearance against the line between the main and front hoops, and tested mock-up driver controls against the driver model.</p>
+      <div class="photo-grid photo-grid--4x3">
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-ergo-chassis-seat.webp"
+               alt="SolidWorks render of the chassis frame with the seat, the PERCY driver template and the belt tags in place"
+               width="875" height="831" loading="lazy">
+          <figcaption>Seat, driver template and belt tags in the chassis model</figcaption>
+        </figure>
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-ergo-head-clearance.webp"
+               alt="CAD side view of the PERCY head circle between the main hoop and front hoop, with dimensioned clearance lines"
+               width="1400" height="786" loading="lazy">
+          <figcaption>Head clearance check against the hoops</figcaption>
+        </figure>
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-ergo-percy.webp"
+               alt="The PERCY driver template drawn in CAD with its rule dimensions for head, shoulders, hips and legs"
+               width="869" height="618" loading="lazy">
+          <figcaption>PERCY driver template with its rule dimensions</figcaption>
+        </figure>
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-ergo-seat-side.webp"
+               alt="Side view render of the seat sitting in the chassis frame, with the steering wheel ahead of it"
+               width="1400" height="627" loading="lazy">
+          <figcaption>Seat position in the chassis, side view</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Seat brackets and harness tags</h3>
+      <p>I designed the seat brackets and the lap, anti-submarine and shoulder harness tags, placed to the rules. The lap and anti-submarine tags have a 10&nbsp;mm gap for the belts, and the shoulder tags are double shear with an 8&nbsp;mm gap, 180&nbsp;mm apart. All tags are 1.2&nbsp;mm sheet steel, welded to the chassis.</p>
+      <p>I ran the FEA with a 40&nbsp;g crash load of 4,414.5&nbsp;N at each belt hole, fixed where the tag is welded. The tags deflected 0.19&nbsp;mm at most. The highest stresses sat at sharp corners, which I treated as singularities because the tag is welded into the chassis.</p>
+      <p>On the real car, part of one shoulder tag had to be cut off to fit, because the chassis CAD model did not match the frame as built. I recommended a more accurate chassis model for the next team.</p>
+      <div class="photo-grid photo-grid--4x3">
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-tags-leg-cad.webp"
+               alt="CAD view under the seat showing the lap and anti-submarine tag on the lower chassis tube, with a 76 mm dimension and angle lines"
+               width="1400" height="596" loading="lazy">
+          <figcaption>Lap and anti-submarine tag position (CAD)</figcaption>
+        </figure>
+        <figure>
+          <img class="img--fit" src="../assets/images/projects/fs-tags-shoulder-cad.webp"
+               alt="CAD view of the two shoulder harness tags on the cross tube behind the seat, 180 mm apart"
+               width="1400" height="627" loading="lazy">
+          <figcaption>Shoulder harness tags, 180&nbsp;mm apart (CAD)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/projects/fs-tags-shoulder-welded.webp"
+               alt="Photo of the two shoulder harness tags welded to a chassis tube in the workshop"
+               width="622" height="367" loading="lazy">
+          <figcaption>The shoulder tags welded to the chassis</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/projects/fs-tags-closeup-welded.webp" style="object-position: 50% 85%;"
+               alt="Close-up photo of a sheet steel harness tag welded to a chassis tube"
+               width="434" height="516" loading="lazy">
+          <figcaption>Close-up of a welded harness tag</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Also on the car</h3>
       <ul class="detail-list">
-        <li><strong>Seat and belt tags</strong>: 12&nbsp;mm sheet-steel tags placed to the Formula Student rules. FEA kept the peak stress just under 120&nbsp;MPa, so the driver stays held in a crash.</li>
         <li><strong>Wings</strong>: rebuilt the front and rear wings from the previous car&rsquo;s design and simplified them for manufacture, with waterjet-cut endplates, 3D-printed elements and tubes for support.</li>
-        <li><strong>Driver ergonomics</strong>: checked the driver position and head clearance against the rules with a driver template in CAD.</li>
         <li><strong>Powertrain model</strong>: my third-year project was a <a href="ev-powertrain.html">Simulink model of the car&rsquo;s electric powertrain</a>.</li>
       </ul>
     </section>

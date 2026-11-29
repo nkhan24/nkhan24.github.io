@@ -439,3 +439,8 @@ html { scroll-behavior: smooth; }
 /* ===== 24. Sub-heading inside a section (personal projects) ===== */
 .subsection-title { font-size: 1.25rem; margin: 48px 0 20px; }
 .card-img--dark { background: var(--surface); }   /* dark charts and renders: no white box around them */
+
+/* ===== 25. Project-page image grids ===== */
+.photo-grid--4x3 { margin: 20px 0 8px; }
+.photo-grid--4x3 img { aspect-ratio: 4 / 3; }
+.photo-grid img.img--fit { object-fit: contain; background: #fff; }   /* CAD renders: show the whole image, keep dimensions visible */
