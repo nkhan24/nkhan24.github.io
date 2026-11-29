@@ -41,3 +41,30 @@ if (toggle && menu) {                       // only run on pages that have the m
     }
   });
 }
+
+// ===== Click to enlarge: opens any a.zoom image in a full-screen viewer =====
+// Without JavaScript the link still opens the image on its own.
+var zoomLinks = document.querySelectorAll('a.zoom');
+if (zoomLinks.length && typeof HTMLDialogElement === 'function') {
+  var box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.innerHTML = '<button type="button">Close</button><img alt=""><p></p>';
+  document.body.appendChild(box);
+  var boxImg = box.querySelector('img');
+  var boxCap = box.querySelector('p');
+
+  zoomLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var thumb = link.querySelector('img');
+      var cap = link.closest('figure') && link.closest('figure').querySelector('figcaption');
+      boxImg.src = link.href;
+      boxImg.alt = thumb ? thumb.alt : '';
+      boxCap.textContent = cap ? cap.textContent : '';
+      box.showModal();
+    });
+  });
+
+  // Click anywhere (image, backdrop or Close) to shut it; Escape works by default
+  box.addEventListener('click', function () { box.close(); });
+}

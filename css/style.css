@@ -441,6 +441,27 @@ html { scroll-behavior: smooth; }
 .card-img--dark { background: var(--surface); }   /* dark charts and renders: no white box around them */
 
 /* ===== 25. Project-page image grids ===== */
-.photo-grid--4x3 { margin: 20px 0 8px; }
-.photo-grid--4x3 img { aspect-ratio: 4 / 3; }
-.photo-grid img.img--fit { object-fit: contain; background: #fff; }   /* CAD renders: show the whole image, keep dimensions visible */
+.photo-grid--full { align-items: start; margin: 20px 0 8px; }
+.photo-grid--full img { aspect-ratio: auto; object-fit: contain; }   /* show the whole image, no cropping */
+.photo-grid img.img--fit { background: #fff; }                      /* CAD renders sit on white */
+
+/* ===== 26. Click to enlarge (js/main.js opens a.zoom in a viewer) ===== */
+a.zoom { display: block; position: relative; cursor: zoom-in; }
+a.zoom::after {
+  content: "Enlarge";
+  position: absolute; right: 8px; bottom: 8px;
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 0.75rem; color: #fff; background: rgba(0, 0, 0, 0.65);
+  opacity: 0.85; pointer-events: none;
+}
+a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+.lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); }
+.lightbox img { display: block; max-width: 96vw; max-height: 84vh; width: auto; height: auto; margin: 0 auto; border-radius: var(--radius); background: #fff; }
+.lightbox p { color: #e8eaed; font-size: 0.9rem; text-align: center; margin: 10px 0 0; }
+.lightbox button {
+  position: absolute; top: -44px; right: 0;
+  font: inherit; font-size: 0.9rem; color: #fff;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
