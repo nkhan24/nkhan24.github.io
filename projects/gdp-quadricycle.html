@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261129">
+  <link rel="stylesheet" href="../css/style.css?v=20261216">
 </head>
 <body>
 
@@ -85,6 +85,14 @@
           </tbody>
         </table>
       </div>
+      <details class="working">
+        <summary>Show the working: design load and headroom</summary>
+        <div class="working-body">
+          <p class="equation">F<sub>static</sub> = mg<span class="frac"><span>w<sub>f</sub></span><span>2</span></span> = 800 &times; 9.81 &times; <span class="frac"><span>0.55</span><span>2</span></span> = 2,158&nbsp;N (front wheel)</p>
+          <p class="equation">F<sub>design</sub> = 1.5 &times; m<span class="frac"><span>w<sub>f</sub></span><span>2</span></span> = 1.5 &times; 800 &times; 0.275 = 330&nbsp;kg &nbsp;&nbsp; rear: 1.5 &times; 800 &times; 0.225 = 270&nbsp;kg</p>
+          <p class="equation">Headroom = <span class="frac"><span>365</span><span>330</span></span> &minus; 1 = 10.6% &nbsp;(load index 73 = 365&nbsp;kg)</p>
+        </div>
+      </details>
       <p>From a market search across six retailers I chose a <strong>155/65&nbsp;R13&nbsp;73T all-season</strong> tyre. All-season suits a shared fleet: no seasonal changeovers, so more uptime. Load index 73 (365&nbsp;kg) clears the 330&nbsp;kg requirement by 10.6%. A much higher index would mean a heavier, stiffer carcass, adding unsprung mass and making the ride harsher. The 155/65 also has a lower sidewall than the 155/70 alternative, saving about 0.6&nbsp;kg per tyre.</p>
     </section>
 
@@ -117,6 +125,35 @@
     </section>
 
     <section class="detail-section">
+      <h2>What the stiffness band means for handling</h2>
+      <p>I ran the low, nominal and upper ends of the cornering-stiffness band through a steady-state (bicycle) handling model in MATLAB, at the 55/45 weight distribution. The quadricycle understeers in all three cases, so the result doesn't depend on which end of the band is right.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Cornering stiffness case</th><th>Understeer gradient</th><th>Characteristic speed</th><th>Yaw-rate gain at 90&nbsp;km/h</th></tr></thead>
+          <tbody>
+            <tr><td>Low</td><td>2.09&nbsp;deg/g</td><td>84&nbsp;km/h</td><td>5.8&nbsp;s<sup>&minus;1</sup></td></tr>
+            <tr><td>Nominal</td><td>1.25&nbsp;deg/g</td><td>108&nbsp;km/h</td><td>7.4&nbsp;s<sup>&minus;1</sup></td></tr>
+            <tr><td>Upper</td><td>0.83&nbsp;deg/g</td><td>132&nbsp;km/h</td><td>8.5&nbsp;s<sup>&minus;1</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The characteristic speed is where the car responds most strongly to steering. At 90&nbsp;km/h the yaw-rate gain sits well below the 12.5&nbsp;s<sup>&minus;1</sup> a neutral-steer car would have. As a check, all three characteristic speeds give the same wheelbase of about 2.0&nbsp;m.</p>
+      <p class="equation">K = <span class="frac"><span>W<sub>f</sub></span><span>C<sub>&alpha;f</sub></span></span> &minus; <span class="frac"><span>W<sub>r</sub></span><span>C<sub>&alpha;r</sub></span></span>, &nbsp; u<sub>char</sub> = &radic;<span class="sqrt"><span class="frac"><span>gL</span><span>K</span></span></span>, &nbsp; <span class="frac"><span>r</span><span>&delta;</span></span> = <span class="frac"><span>u</span><span>L + Ku<sup>2</sup>/g</span></span></p>
+      <p class="var-list">K: understeer gradient (positive means understeer). W: axle weight. C<sub>&alpha;</sub>: axle cornering stiffness. u: speed. L: wheelbase. r/&delta;: steady-state yaw rate per unit steer angle at the road wheels.</p>
+      <details class="working">
+        <summary>Show the working: nominal case and the wheelbase check</summary>
+        <div class="working-body">
+          <p>Convert the gradient to radians first: K = 1.251&nbsp;deg/g &times; &pi;/180 = 0.02183&nbsp;rad/g.</p>
+          <p class="equation">u<sub>char</sub> = &radic;<span class="sqrt"><span class="frac"><span>9.81 &times; 2.0</span><span>0.02183</span></span></span> = 30.0&nbsp;m/s = 108&nbsp;km/h</p>
+          <p class="equation">At 90&nbsp;km/h (25&nbsp;m/s): <span class="frac"><span>r</span><span>&delta;</span></span> = <span class="frac"><span>25</span><span>2.0 + 0.02183 &times; 25<sup>2</sup>/9.81</span></span> = 7.4&nbsp;s<sup>&minus;1</sup>, &nbsp; neutral steer: <span class="frac"><span>u</span><span>L</span></span> = <span class="frac"><span>25</span><span>2.0</span></span> = 12.5&nbsp;s<sup>&minus;1</sup></p>
+          <p>Rearranging u<sub>char</sub> gives L = Ku<sub>char</sub><sup>2</sup>/g. Each case should return the same wheelbase:</p>
+          <p class="equation">Low: <span class="frac"><span>0.03646 &times; (84/3.6)<sup>2</sup></span><span>9.81</span></span> = 2.02&nbsp;m &nbsp;&nbsp; Nominal: 2.00&nbsp;m &nbsp;&nbsp; Upper: <span class="frac"><span>0.01449 &times; (132/3.6)<sup>2</sup></span><span>9.81</span></span> = 1.99&nbsp;m</p>
+          <p>The small spread comes from rounding the characteristic speeds to whole km/h.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="detail-section">
       <h2>Simulation and sustainability</h2>
       <ul class="detail-list">
         <li><strong>CarMaker</strong>: set up with the simulation engineer to run M1-style steady-state cornering, split-&mu; braking, rollover and slalom tests. Because the tyre model wasn't validated, these were used for qualitative safety checks only, not for tyre-force results.</li>
@@ -129,6 +166,14 @@
       <p>I wrote the report's life-cycle chapter for the chosen 155/65&nbsp;R13 tyre, from raw materials through use to end of life. The question was where a shared fleet's tyres do most environmental harm, and what that means for the choices made at concept stage.</p>
       <h3>Production</h3>
       <p>I split the 5.2&nbsp;kg tyre into its materials using a published passenger-car tyre composition, then applied a raw-material emission factor to each. The raw materials in one tyre come to about 11.3&nbsp;kg of CO<sub>2</sub>, and synthetic rubber and carbon black alone make up almost half of it. This covers material production only, not the energy used in the tyre factory or transport.</p>
+      <details class="working">
+        <summary>Show the working: raw-material CO<sub>2</sub></summary>
+        <div class="working-body">
+          <p class="equation">CO<sub>2</sub> = m<sub>tyre</sub> &sum; w<sub>i</sub>EF<sub>i</sub> = 5.2&nbsp;kg &times; &sum;(mass fraction &times; emission factor) = 11.3&nbsp;kg CO<sub>2</sub></p>
+          <p class="equation">Synthetic rubber: 5.2 &times; 0.2417 &times; 2.41 = 3.03&nbsp;kg &nbsp;&nbsp; Carbon black: 5.2 &times; 0.190 &times; 2.37 = 2.34&nbsp;kg</p>
+          <p class="equation"><span class="frac"><span>3.03 + 2.34</span><span>11.3</span></span> = 47.5% from these two materials</p>
+        </div>
+      </details>
       <figure class="figure figure--chart">
         <a href="../assets/images/projects/gdp-tyre-co2.webp" target="_blank" rel="noopener">
           <img src="../assets/images/projects/gdp-tyre-co2.webp"
@@ -156,6 +201,15 @@
         </table>
       </div>
       <p>Each vehicle's output is small, but it scales directly with fleet size and distance driven.</p>
+      <details class="working">
+        <summary>Show the working: wear particles per vehicle</summary>
+        <div class="working-body">
+          <p class="equation">E = d &times; EF<sub>TSP</sub> &times; f<sub>size</sub> &times; S<sub>T</sub></p>
+          <p class="var-list">d: distance per year. EF<sub>TSP</sub>: total suspended particles per km for the vehicle. f<sub>size</sub>: 1 for all particles, 0.60 for PM10, 0.42 for PM2.5. S<sub>T</sub>: speed correction, 1.39 below 40&nbsp;km/h.</p>
+          <p class="equation">E<sub>TSP</sub> = 5,000&nbsp;km &times; 8.5&nbsp;mg/km &times; 1.39 = 59.1&nbsp;g &nbsp;&nbsp; (range 5.3&ndash;12.8&nbsp;mg/km: 36.8&ndash;89.0&nbsp;g)</p>
+          <p class="equation">PM10 = 0.60 &times; 59.1 = 35.4&nbsp;g &nbsp;&nbsp; PM2.5 = 0.42 &times; 59.1 = 24.8&nbsp;g</p>
+        </div>
+      </details>
       <h3>Fleet tyre replacement</h3>
       <p>With a tyre life of 27,000&ndash;33,000&nbsp;km and about &pound;45 per budget tyre, I sized the yearly replacement load for three fleet sizes, rounding up to whole tyres:</p>
       <div class="table-wrap">
@@ -168,6 +222,13 @@
           </tbody>
         </table>
       </div>
+      <details class="working">
+        <summary>Show the working: tyres per year</summary>
+        <div class="working-body">
+          <p class="equation">Tyres per year = &lceil;<span class="frac"><span>N &times; 4 &times; d</span><span>tyre life</span></span>&rceil;, &nbsp; cost = tyres &times; &pound;45</p>
+          <p class="equation">50 vehicles, 30,000&nbsp;km life: <span class="frac"><span>50 &times; 4 &times; 5,000</span><span>30,000</span></span> = 33.3 &rarr; 34 tyres, &pound;1,530 &nbsp;&nbsp; 27,000&nbsp;km: 37.04 &rarr; 38 &nbsp;&nbsp; 33,000&nbsp;km: 30.30 &rarr; 31</p>
+        </div>
+      </details>
       <h3>End of life and conclusion</h3>
       <p>Retreading, shredding for material recovery, energy recovery and pyrolysis all reduce the burden, but the literature shows end of life matters far less than production and use. So the biggest levers sit at concept stage: low rolling resistance and the tyre&rsquo;s materials.</p>
       <p class="note">Limits: the material split comes from a larger passenger-car tyre and the emission factors from published studies, not supplier data for this tyre; the production figure covers raw materials only; and end of life was reviewed but not quantified. Sources: Piotrowska et al. (2019), <em>Materials</em> 12(24), for the material split; Kokko (2016), greenhouse gas emissions from tyre production, Table 5-7, for the emission factors; Air Quality Expert Group (2019), non-exhaust emissions from road traffic; EMEP/EEA (2023), guidebook chapter 1.A.3.b.vi&ndash;vii, Tables 3-4 and 3-5 and equation 5, for tyre wear.</p>

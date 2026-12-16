@@ -109,7 +109,7 @@
         </li>
         <li>
           <span class="hl-num">Distinction</span>
-          <span class="hl-text">MSc Automotive Engineering, Cranfield University (73.1%), after a First in MEng Mechanical Engineering at Lancaster</span>
+          <span class="hl-text">MSc Automotive Engineering, Cranfield University (73.1%), with the thesis selected for the Master&rsquo;s Theses Archive, after a First in MEng Mechanical Engineering at Lancaster</span>
         </li>
       </ol>
     </section>
@@ -127,7 +127,7 @@
                width="1600" height="450" loading="lazy">
           <p class="card-tag">MSc Thesis</p>
           <h3 class="card-title">HGV Driver Simulator for Roll Stability</h3>
-          <p class="card-meta">Cranfield University · 2026 · Individual research project</p>
+          <p class="card-meta">Cranfield University · 2026 · Individual research project · Selected for the Master&rsquo;s Theses Archive</p>
           <p class="card-summary">Real-time driver-in-the-loop simulator that estimates how close a 28.8-tonne 8×8 test truck is to wheel lift while it is being driven.</p>
           <ul class="card-points">
             <li>Built a four-axle, two-axle-steered lateral model coupled to single-DoF roll and longitudinal dynamics in MATLAB/Simulink</li> 
@@ -284,6 +284,75 @@
       <div class="card-grid">
 
         <article class="card">
+            <img class="card-img card-img--drawing" src="assets/images/projects/quad-brake-split-adhesion.webp"
+               alt="Chart of maximum deceleration against front brake-force share on three road surfaces"
+               width="1600" height="1000" loading="lazy">
+          <p class="card-tag">Personal Project</p>
+          <h3 class="card-title">Quadricycle Concept Vehicle</h3>
+          <p class="card-meta">Excel, Python and FreeCAD · September 2026 &ndash; present</p>
+          <p class="card-summary">My own two-seat electric quadricycle, designed stage by stage with low, base and high cases at every step.</p>
+          <ul class="card-points">
+            <li>Built a component mass budget (690&nbsp;kg base laden), then sized tyres, hill-climb power and rear brakes from it</li>
+            <li>Showed front drive can't start on a 10% hill at 0.4 grip unless the centre of gravity is below 0.45&nbsp;m; the car is rear drive</li>
+            <li>First study: a Python brake balance model that agreed with theory within 0.02 percentage points</li>
+          </ul>
+          <p class="card-result"><strong>Result:</strong> A 10% climb at 30&nbsp;km/h needs 7.4&nbsp;kW, inside the motor's 11&nbsp;kW continuous rating. At high mass the battery voltage dips just below the inverter minimum, a case still to resolve.</p>
+          <ul class="card-tools"><li>Excel</li><li>Python</li><li>FreeCAD</li></ul>
+          <a class="card-link" href="projects/quadricycle-braking.html">View project &rarr;</a>
+        </article>
+
+        <article class="card">
+            <img class="card-img card-img--drawing" src="assets/images/projects/quarter-car-design-map.webp"
+               alt="Passive suspension design map of weighted body acceleration against dynamic tyre load, with travel contours"
+               width="1454" height="934" loading="lazy">
+          <p class="card-tag">Personal Project</p>
+          <h3 class="card-title">Quarter-Car Active Suspension</h3>
+          <p class="card-meta">MATLAB and Simulink · December 2026 &ndash; present</p>
+          <p class="card-summary">A quarter-car model built twice, in MATLAB and Simulink, as the base for an active suspension controller.</p>
+          <ul class="card-points">
+            <li>Mapped 88 spring and damper combinations on a smooth-highway road spectrum, with ISO&nbsp;2631 weighting</li>
+            <li>Matched seven signals between MATLAB and Simulink at 3,001 time points; a force-balance check caught a 1,827&nbsp;N logging error</li>
+          </ul>
+          <p class="card-result"><strong>Result:</strong> Passive baseline of 0.623&nbsp;m/s&sup2; weighted body acceleration, 8.25&nbsp;mm travel and 567&nbsp;N tyre load variation (RMS). Next: model predictive control and road preview.</p>
+          <ul class="card-tools"><li>MATLAB</li><li>Simulink</li></ul>
+          <a class="card-link" href="projects/quarter-car.html">View project &rarr;</a>
+        </article>
+
+        <article class="card">
+            <img class="card-img card-img--drawing" src="assets/images/projects/brake-disc-history-section.webp"
+               alt="Brake disc temperature against time and a temperature contour through the disc section"
+               width="1600" height="594" loading="lazy">
+          <p class="card-tag">Personal Project</p>
+          <h3 class="card-title">Carbon&ndash;Carbon Brake Disc Thermal Model</h3>
+          <p class="card-meta">SolidWorks, CalculiX and ANSYS · November 2026 &ndash; present</p>
+          <p class="card-summary">How hot a carbon&ndash;carbon brake disc gets in one hard stop from 200&nbsp;km/h, built in three solvers to check the answer.</p>
+          <ul class="card-points">
+            <li>Worked out 316&nbsp;kJ into one front disc by hand and applied it as a falling heat flux on both faces</li>
+            <li>Checked against a hand calculation, across CalculiX, ANSYS APDL and Workbench (within 0.2&nbsp;K), and for mesh, time step and energy balance (0.35%)</li>
+          </ul>
+          <p class="card-result"><strong>Result:</strong> Friction face peaks at about 652&nbsp;&deg;C after 2.7&nbsp;s, while the core lags by up to 443&nbsp;K. Next: vented and direction-dependent conductivity cases.</p>
+          <ul class="card-tools"><li>SolidWorks</li><li>CalculiX</li><li>ANSYS</li><li>Python</li></ul>
+          <a class="card-link" href="projects/brake-disc-thermal.html">View project &rarr;</a>
+        </article>
+
+        <article class="card">
+            <img class="card-img card-img--drawing" src="assets/images/projects/wishbone-lower-arm-plan.webp" style="object-position: 50% 30%;"
+               alt="Plan view of the lower suspension arm topology result, coloured by thickness, inside the original arm outline"
+               width="990" height="1290" loading="lazy">
+          <p class="card-tag">Personal Project</p>
+          <h3 class="card-title">Double Wishbone Re-analysis</h3>
+          <p class="card-meta">ANSYS, SolidWorks and open-source FEA · November 2026 &ndash; present</p>
+          <p class="card-summary">Re-checking my Cranfield suspension arm study, because I don't trust its fatigue result.</p>
+          <ul class="card-points">
+            <li>Set up a 61,130-element ANSYS model of both arms, starting from the Cranfield mass of 6.887&nbsp;kg</li>
+            <li>Ran topology optimisation for two load sets with a 2&nbsp;mm knuckle limit, 16&nbsp;mm minimum member size and symmetry, cross-checked against open-source BESO</li>
+          </ul>
+          <p class="card-result"><strong>Result:</strong> Both runs held the knuckle at 2&nbsp;mm with about 80% of the mass removed in the raw result. Now remodelling the arm in SolidWorks before re-checking statics and fatigue.</p>
+          <ul class="card-tools"><li>ANSYS</li><li>SolidWorks</li><li>PrePoMax</li><li>CalculiX</li></ul>
+          <a class="card-link" href="projects/wishbone-reanalysis.html">View project &rarr;</a>
+        </article>
+
+        <article class="card">
             <img class="card-img card-img--drawing card-img--dark" src="assets/images/projects/aeromap-cv-error.webp"
                alt="Bar chart comparing training and unseen-point errors for linear and quadratic aero map models"
                width="1600" height="900" loading="lazy">
@@ -298,40 +367,6 @@
           <p class="card-result"><strong>Result:</strong> Linear model kept: R&sup2; 0.9998 front and 0.997 rear, with 4.6&nbsp;N front error on unseen points against 6.2&nbsp;N for the overfitting quadratic.</p>
           <ul class="card-tools"><li>Python</li><li>SciPy</li><li>scikit-learn</li><li>pytest</li><li>Git</li></ul>
           <a class="card-link" href="projects/aeromap-regression.html">View project &rarr;</a>
-        </article>
-
-        <article class="card">
-            <img class="card-img card-img--drawing" src="assets/images/projects/quad-brake-split-adhesion.webp"
-               alt="Chart of maximum deceleration against front brake-force share on three road surfaces"
-               width="1600" height="1000" loading="lazy">
-          <p class="card-tag">Personal Project</p>
-          <h3 class="card-title">Quadricycle Brake Balance Model</h3>
-          <p class="card-meta">Python and FreeCAD · September 2026 &ndash; present</p>
-          <p class="card-summary">The first design question in my own two-seat quadricycle vehicle model: where should the brake balance sit?</p>
-          <ul class="card-points">
-            <li>Built a Python braking model with load transfer and brake balance; a brake-split sweep agreed with theory within 0.02 percentage points</li>
-            <li>Tested the effect of payload with the split fixed at 65% front</li>
-          </ul>
-          <p class="card-result"><strong>Result:</strong> Ideal front share of 55&ndash;71% across 0.2&ndash;0.8 grip. With a fixed split, two occupants and luggage cut usable grip from 92% to 83% and lengthened the stop from 90&nbsp;km/h from 86.7&nbsp;m to 96.0&nbsp;m.</p>
-          <ul class="card-tools"><li>Python</li><li>FreeCAD</li></ul>
-          <a class="card-link" href="projects/quadricycle-braking.html">View project &rarr;</a>
-        </article>
-
-        <article class="card">
-            <img class="card-img card-img--dark" src="assets/images/projects/wishbone-beso-rings.webp" style="object-position: 50% 80%;"
-               alt="Topology optimisation result for two suspension arms in CalculiX, blue load paths inside a grey design space"
-               width="672" height="946" loading="lazy">
-          <p class="card-tag">Personal Project</p>
-          <h3 class="card-title">Double Wishbone Re-analysis</h3>
-          <p class="card-meta">FreeCAD, PrePoMax and CalculiX · November 2026 &ndash; present</p>
-          <p class="card-summary">Re-checking my Cranfield suspension arm study in open-source tools, because I don't trust its fatigue result.</p>
-          <ul class="card-points">
-            <li>Rebuilt and meshed both arms with 122,809 quadratic tetrahedral elements; the baseline mass matched the Cranfield model within 0.1%</li>
-            <li>Running BESO topology optimisation with protected rings at the bores, a 2&nbsp;mm knuckle limit and four load cases</li>
-          </ul>
-          <p class="card-result"><strong>Result:</strong> In progress. Next: model the optimised arm as real geometry and re-check statics and fatigue against the original targets.</p>
-          <ul class="card-tools"><li>FreeCAD</li><li>PrePoMax</li><li>CalculiX</li><li>Python</li></ul>
-          <a class="card-link" href="projects/wishbone-reanalysis.html">View project &rarr;</a>
         </article>
 
       </div>
@@ -388,7 +423,7 @@
         </div>
         <div class="skill-group">
           <h3>CAD &amp; structures</h3>
-          <ul class="skill-list"><li>CATIA V5</li><li>SolidWorks</li><li>FreeCAD</li><li>ANSYS Structural</li><li>HyperMesh</li><li>OptiStruct</li><li>HyperLife</li><li>PrePoMax / CalculiX</li><li>Granta</li><li>Blender</li></ul>
+          <ul class="skill-list"><li>CATIA V5</li><li>SolidWorks</li><li>FreeCAD</li><li>ANSYS (structural, thermal, topology optimisation)</li><li>HyperMesh</li><li>OptiStruct</li><li>HyperLife</li><li>PrePoMax / CalculiX</li><li>Granta</li><li>Blender</li></ul>
         </div>
         <div class="skill-group">
           <h3>Engineering processes</h3>
@@ -407,8 +442,8 @@
       <h2 class="section-title">Outside the day job</h2>
 
       <div class="about-group">
-        <h3>Personal project: quadricycle vehicle model</h3>
-        <p class="about-lead">I am building a vehicle model of a two-seat quadricycle from first principles in Python, with a layout envelope in FreeCAD. The aim is a driver-in-the-loop simulator on real public roads that predicts the vehicle's ride, handling and powertrain behaviour. So far the model covers coast-down, braking and acceleration. The first design question was brake balance: <a href="projects/quadricycle-braking.html">see the brake balance model</a>.</p>
+        <h3>Personal project: quadricycle concept vehicle</h3>
+        <p class="about-lead">I am designing a two-seat electric quadricycle from first principles, stage by stage, with hand calculations in Excel, a vehicle model in Python and a layout in FreeCAD. So far it covers the mass budget, tyres, hill climb and launch, motor and battery checks, and brakes. The aim is a driver-in-the-loop simulator on real public roads that predicts its ride, handling and powertrain behaviour: <a href="projects/quadricycle-braking.html">see the project</a>.</p>
       </div>
 
       <div class="about-group">
