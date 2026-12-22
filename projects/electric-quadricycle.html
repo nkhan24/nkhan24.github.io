@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electric Quadricycle Concept | Naeem Khan</title>
+  <meta name="description" content="Personal project in progress: a two-seat electric quadricycle designed from first principles, from hand calculations of mass, tyres, motor and hill climb to the current front brake design.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Electric Quadricycle Concept | Naeem Khan">
+  <meta property="og:description" content="Personal project in progress: a two-seat electric quadricycle designed from first principles, from hand calculations of mass, tyres, motor and hill climb to the current front brake design.">
+  <meta property="og:url" content="https://nkhan24.github.io/projects/electric-quadricycle.html">
+  <meta property="og:image" content="https://nkhan24.github.io/assets/images/projects/quad-brake-assembly.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261216">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="../index.html" class="nav-logo">NK</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="detail">
+
+    <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+    <p class="eyebrow">Personal project &middot; In progress &middot; Updated December 2026</p>
+    <h1 class="detail-title">Electric Quadricycle Concept</h1>
+    <p class="detail-lead">I'm designing my own two-seat electric quadricycle, working from first principles. It started as hand calculations, and I'm now on the front brakes. This page will change as the project moves on.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-brake-assembly.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-brake-assembly.webp"
+             alt="SolidWorks model of a plain brake disc ring with a pad on each side"
+             width="566" height="368" loading="lazy">
+      </a>
+      <figcaption>Where I am now: the front brake disc and pads in SolidWorks. The caliper, bracket and hub are still to come</figcaption>
+    </figure>
+    <ol class="highlight-list detail-figures">
+      <li><span class="hl-num">690&nbsp;kg</span><span class="hl-text">Estimated weight with two people and luggage</span></li>
+      <li><span class="hl-num">91&nbsp;km/h</span><span class="hl-text">Predicted top speed at the heaviest estimate, against a 90&nbsp;km/h target</span></li>
+      <li><span class="hl-num">6.5:1</span><span class="hl-text">Trial gear ratio, between hill climbing and top speed</span></li>
+      <li><span class="hl-num">0.76&nbsp;g</span><span class="hl-text">First-pass braking limit on a dry road</span></li>
+    </ol>
+    <section class="detail-section">
+      <h2>Targets</h2>
+      <p>Two people, 30&nbsp;kg of luggage, a top speed of 90&nbsp;km/h, and enough power to climb a 10% hill at 30&nbsp;km/h for two minutes.</p>
+    </section>
+    <section class="detail-section">
+      <h2>Mass budget</h2>
+      <p>I started with a single guess of 650&nbsp;kg fully loaded, then built the weight up part by part from data sheets, similar vehicles and my own estimates. That came to about 690&nbsp;kg, with a range of 616 to 785&nbsp;kg for the same people and luggage. I use the heavy end for the motor and hill checks below, so they are on the safe side.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-mass-budget.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-mass-budget.webp"
+             alt="Bar chart of the mass budget: driver and passenger 170 kg, structure and body 111, battery 87, cabin and other systems 65, suspension, hubs and steering 59, other electric drive parts 49, motor 48, wheels and tyres 46, luggage 30 and brakes 26"
+             width="1504" height="864" loading="lazy">
+      </a>
+      <figcaption>The mass budget by group. The lines show my low and high estimates. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Tyres</h2>
+      <p>The trial tyre is a 145/80&nbsp;R13. At the heaviest estimate, the most loaded tyre carries about 214&nbsp;kg against a capacity of 325&nbsp;kg, or 66%. Its 130&nbsp;km/h speed rating also covers the 90&nbsp;km/h target.</p>
+    </section>
+    <section class="detail-section">
+      <h2>Motor and gearing</h2>
+      <p>The candidate motor gives 46&nbsp;N&middot;m and 11&nbsp;kW continuously, through a single gear. I compared two ratios at the heaviest estimate:</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Gear ratio</th><th>Pulling force at low speed</th><th>Top speed</th><th>What limits it</th></tr></thead>
+          <tbody>
+            <tr><td>6.5:1</td><td>986&nbsp;N</td><td>91&nbsp;km/h</td><td>Power</td></tr>
+            <tr><td>8:1</td><td>1,213&nbsp;N</td><td>77&nbsp;km/h</td><td>Motor speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 8:1 gear pulls harder, but only below about 36&nbsp;km/h. Above that, the motor's power is the limit, so both gears give the same force. It also runs out of motor speed at 77&nbsp;km/h and misses the 90&nbsp;km/h target, so I kept 6.5:1. The margin is thin: 5% more drag area would drop the top speed to just under 90&nbsp;km/h.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-drive-force.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-drive-force.webp"
+             alt="Chart of force at the driven wheels against road speed for two gear ratios. 6.5:1 gives 986 N up to 36 km/h and 8:1 gives 1,213 N up to 29 km/h. Above 36 km/h the two lines are the same. 8:1 stops at 77 km/h at the motor speed limit, and 6.5:1 meets the level-road line at about 91 km/h. Both can climb a 10 percent hill up to about 38 km/h"
+             width="1504" height="832" loading="lazy">
+      </a>
+      <figcaption>Drive force with each gear ratio against what the road needs, at 785&nbsp;kg. Click to open full size</figcaption>
+    </figure>
+      <p>The next chart shows where that motor speed limit comes from. With a single gear, motor speed rises in step with road speed. At 90&nbsp;km/h, 8:1 would need about 7,000&nbsp;rpm, but the motor's limit is 6,000&nbsp;rpm. With 6.5:1 it turns at about 5,700&nbsp;rpm.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-motor-speed.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-motor-speed.webp"
+             alt="Chart of motor speed against road speed for two gear ratios, with the 6,000 rpm motor limit marked. 8:1 reaches the limit at 77 km/h, before the 90 km/h target. 6.5:1 reaches it at 95 km/h"
+             width="1504" height="784" loading="lazy">
+      </a>
+      <figcaption>Motor speed with each gear ratio, against the 6,000&nbsp;rpm limit on the data sheet. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Climbing a hill</h2>
+      <p>Holding 30&nbsp;km/h on a 10% hill takes 8.4&nbsp;kW and 43&nbsp;N&middot;m from the motor at the heaviest estimate, inside its continuous rating.</p>
+      <p>The battery is tighter. With a 92&nbsp;V trial pack, the voltage drops to 86.4&nbsp;V under load, just below the 86.5&nbsp;V inverter limit I used. The current is 112&nbsp;A against a limit of 120&nbsp;A. So the pack and inverter need choosing together.</p>
+    </section>
+    <section class="detail-section">
+      <h2>Front or rear-wheel drive</h2>
+      <p>Pulling away uphill moves weight onto the rear wheels. On a slippery 10% hill, front-wheel drive would need slightly more grip than the 0.4 I assumed. Rear-wheel drive needs about 0.28, so I went with rear-wheel drive.</p>
+      <p>I built up the centre of gravity height the same way as the mass, and it came to about 0.54&nbsp;m fully loaded.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-drive-layout.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-drive-layout.webp"
+             alt="Chart of tyre grip needed to pull away on a 10 percent hill against centre of gravity height. Front-wheel drive needs 0.40 to 0.42, above the 0.4 available for most heights. Rear-wheel drive needs 0.27 to 0.29"
+             width="1504" height="720" loading="lazy">
+      </a>
+      <figcaption>Grip needed to pull away at 0.5&nbsp;m/s&sup2; on a 10% hill. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Current work: front brakes</h2>
+      <p>Each step feeds the next one, starting with how much weight is on each axle and ending with how hard the driver has to push. This first pass still uses the original 650&nbsp;kg estimate.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Step</th><th>Trial inputs</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Axle loads</td><td>650&nbsp;kg loaded, 1.76&nbsp;m wheelbase</td><td>40% of the weight on the front axle at rest</td></tr>
+            <tr><td>Grip limit</td><td>Grip 0.8, 69% of braking at the front</td><td>Front tyres limit first, at 0.76&nbsp;g</td></tr>
+            <tr><td>Brake torque</td><td>273&nbsp;mm rolling radius</td><td>455&nbsp;N&middot;m per front wheel, 204&nbsp;N&middot;m per rear</td></tr>
+            <tr><td>Disc and pads</td><td>220&nbsp;mm disc, pad friction 0.40</td><td>6.3&nbsp;kN pushing on each pad</td></tr>
+            <tr><td>Hydraulics</td><td>32&nbsp;mm piston, one per pad</td><td>79&nbsp;bar front, 35&nbsp;bar rear</td></tr>
+            <tr><td>Pedal</td><td>16&nbsp;mm master cylinders, 6:1 pedal, no servo</td><td>402&nbsp;N of foot force</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-brake-axle-grip.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-brake-axle-grip.webp"
+             alt="Two charts of requested and available braking force against deceleration. The front axle runs out of grip at 0.758 g, before the rear axle"
+             width="1250" height="500" loading="lazy">
+      </a>
+      <figcaption>Braking force asked for against the grip available. The front axle runs out first, at 0.76&nbsp;g. The shaded area is beyond that limit. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Heat in the disc</h2>
+      <p>One stop from 90&nbsp;km/h takes 3.4&nbsp;seconds and puts about 63&nbsp;kJ into each front disc. That raises its average temperature by 74&nbsp;&deg;C. Ten stops in a row, with 30&nbsp;seconds of cooling between them, take it to about 500&nbsp;&deg;C with my assumed cooling rate. The surface will get hotter than the average, so that needs a more detailed model.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/quad-brake-thermal-stop.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/quad-brake-thermal-stop.webp"
+             alt="Two charts for one stop from 90 km/h: heat flux falling steadily to zero, and average disc temperature rising from 20 to 94 degrees"
+             width="1200" height="408" loading="lazy">
+      </a>
+      <figcaption>One stop from 90&nbsp;km/h: heat going into each side of the disc, and its average temperature. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Limits so far</h2>
+      <p>These are first-pass numbers. Many inputs are trial values, such as the drag area, battery resistance, disc and piston sizes, pad friction and cooling rate. The parts are candidates and nothing has been tested.</p>
+    </section>
+    <section class="detail-section">
+      <h2>What's next</h2>
+      <ul class="detail-list">
+        <li><strong>Move the brakes onto the full mass budget.</strong> It is heavier than 650&nbsp;kg and its centre of gravity is further forward. With that, the rear tyres would reach their limit first at the same 69% split, which can make the car unstable, so the split needs another look.</li>
+        <li><strong>Check it with only the driver on board</strong>, as well as fully loaded.</li>
+        <li><strong>Finish the caliper, bracket and hub</strong> in SolidWorks.</li>
+        <li><strong>Choose the rear brakes.</strong> I have compared drums and discs, but not picked one yet.</li>
+        <li><strong>Check the motor's short-term torque.</strong> Pulling away on a 10% hill at 0.5&nbsp;m/s&sup2; needs about 52&nbsp;N&middot;m, or 59&nbsp;N&middot;m at the heaviest estimate. Both are above the 46&nbsp;N&middot;m continuous rating.</li>
+      </ul>
+    </section>
+    <section class="detail-section">
+      <h2>Sources</h2>
+      <p>Methods come from Cranfield vehicle performance lectures and Gillespie's <em>Fundamentals of Vehicle Dynamics</em>. Component figures come from manufacturers' data sheets.</p>
+    </section>
+    <p class="detail-tools"><strong>Tools:</strong> Excel, Python (NumPy, Matplotlib), SolidWorks</p>
+    <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+
+  </main>
+  <script src="../js/main.js?v=20261129"></script>
+</body>
+</html>
