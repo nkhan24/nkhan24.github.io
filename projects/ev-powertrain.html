@@ -31,6 +31,7 @@
         <li><a href="../index.html#projects">Projects</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
         <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -52,7 +53,7 @@
     </figure>
     <ol class="highlight-list detail-figures">
       <li><span class="hl-num">378&nbsp;V</span><span class="hl-text">Battery: 90 lithium-ion cells in series</span></li>
-      <li><span class="hl-num">~26&nbsp;min</span><span class="hl-text">Simulated battery life at a constant 55&nbsp;A load</span></li>
+      <li><span class="hl-num">~26&nbsp;min</span><span class="hl-text">Simulated battery life with a load sized for 55&nbsp;A</span></li>
       <li><span class="hl-num">550&nbsp;Hz</span><span class="hl-text">Cut-off of the low-pass filter on the motor current</span></li>
       <li><span class="hl-num">240&nbsp;kg</span><span class="hl-text">Vehicle mass used in the model</span></li>
     </ol>
@@ -67,7 +68,7 @@
       <a href="../assets/images/projects/ev-control-loop.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/ev-control-loop.webp"
              alt="Block diagram of the cascaded control loop: speed PI controller, torque limiter, converter, current PI controller, modulating signals, inverter and motor"
-             width="1600" height="295" loading="lazy">
+             width="1600" height="326" loading="lazy">
       </a>
       <figcaption>Cascaded control: speed PI controller and torque limiter set the current reference; the current PI controller drives the inverter. Click to open full size</figcaption>
     </figure>
@@ -86,14 +87,14 @@
     </section>
     <section class="detail-section">
       <h2>Battery</h2>
-      <p>The battery is 90 lithium-ion cells in series, giving 378&nbsp;V. The car has no regenerative braking, so I modelled it as a discharge circuit with a constant 55&nbsp;A load, taken from the motor model. At that load it lasted about 26&nbsp;minutes. A real drive cycle would change the current all the time, so this is a simple estimate.</p>
+      <p>The battery is 90 lithium-ion cells in series, giving 378&nbsp;V. The car has no regenerative braking, so I modelled it as a discharge circuit. I simulated one cell with a fixed resistance, sized for the 55&nbsp;A that the motor model drew at steady speed. It lasted about 26&nbsp;minutes. A real drive cycle would change the current all the time, so this is a simple estimate.</p>
     <figure class="figure figure--chart">
       <a href="../assets/images/projects/ev-battery-discharge.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/ev-battery-discharge.webp"
              alt="Plot of battery state of charge, voltage and current over time, with state of charge falling linearly to zero at about 1,600 seconds"
              width="1182" height="519" loading="lazy">
       </a>
-      <figcaption>State of charge, voltage and current under the constant load. The battery runs for about 26 minutes. Click to open full size</figcaption>
+      <figcaption>State of charge, current and voltage for one cell. The current falls as the voltage drops, because the load resistance is fixed. Click to open full size</figcaption>
     </figure>
     </section>
     <section class="detail-section">
