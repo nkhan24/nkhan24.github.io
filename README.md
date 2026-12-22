@@ -12,7 +12,7 @@ Engineering portfolio of Naeem Khan: vehicle dynamics, driver-in-the-loop simula
 | `projects/williams-simracing.html` | Sim-racing performance engineering with Williams F1 Team Gaming: aero map, setup direction, strategy |
 | `projects/ford-wheels.html` | Wheels and jack design and release at Ford (via Caresoft Global) |
 | `projects/gdp-quadricycle.html` | Group design project: quadricycle wheel and tyre selection |
-| `projects/fs-upright.html` | Formula Student front upright and brackets, Lancaster e-Racing |
+| `projects/fs-upright.html` | Formula Student upright, wings and seating, Lancaster e-Racing |
 | `projects/ev-powertrain.html` | Lancaster MEng individual project: EV powertrain model in Simulink |
 | `projects/loft-e.html` | Lancaster MEng ENGR 445 group project with Cumbria Loft Boarding: LOFT-E thermal analysis |
 | `projects/vehicle-structures.html` | Cranfield Vehicle Structures: double wishbone arm material selection, topology optimisation and fatigue |
