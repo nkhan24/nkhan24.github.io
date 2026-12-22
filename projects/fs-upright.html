@@ -41,7 +41,7 @@
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
     <p class="eyebrow">Formula Student · Lancaster e-Racing · 2020–21 (COVID-19 Pandemic era)</p>
     <h1 class="detail-title">Front Upright &amp; Brackets</h1>
-    <p class="detail-lead">A front upright and its wishbone and steering brackets, designed from scratch for a new suspension geometry on Lancaster's 2021 electric Formula Student car, then machined in-house.</p>
+    <p class="detail-lead">I designed the front upright and its brackets for Lancaster's 2021 electric Formula Student car, with support from another engineer on the team. They were machined in-house and fitted, and the car ran with them on.</p>
     <figure class="figure">
       <img src="../assets/images/projects/fs-car-ler.webp"
            alt="Lancaster e-Racing Formula Student car, number 56, parked on paving outside a university building"
@@ -60,7 +60,7 @@
     <ol class="highlight-list detail-figures">
       <li><span class="hl-num">1.5</span><span class="hl-text">Safety-factor target in every load case (160&nbsp;MPa limit for 6061 aluminium)</span></li>
       <li><span class="hl-num">0.53&nbsp;mm</span><span class="hl-text">Peak deflection under maximum braking, against a 1&nbsp;mm limit</span></li>
-      <li><span class="hl-num">3</span><span class="hl-text">Design load cases: maximum cornering, maximum braking and 3&nbsp;g bump</span></li>
+      <li><span class="hl-num">3.44</span><span class="hl-text">Minimum safety factor in the 3&nbsp;g bump case</span></li>
       <li><span class="hl-num">2.35°</span><span class="hl-text">Camber adjustment built in through a removable shim</span></li>
     </ol>
 
@@ -77,11 +77,8 @@
 
     <section class="detail-section">
       <h2>Design</h2>
-      <ul class="detail-list">
-        <li><strong>Materials</strong>: 6061 aluminium for the upright body to keep unsprung mass down; EN24T steel (&sigma;<sub>y</sub>&nbsp;=&nbsp;650&nbsp;MPa) for the heavily loaded wishbone brackets; a 4&nbsp;mm aluminium steering bracket, waterjet-cut and welded into a U shape.</li>
-        <li><strong>Iterative light-weighting</strong>: started from a solid block linking the mounting points, ran FEA, then removed material wherever it was under-stressed. The bearing walls were kept thick and the brake-mount roots filleted to ease stress concentrations.</li>
-        <li><strong>Carried over</strong>: only the bearings (two TIMKEN X30206M) and the bearing housing. The rest of the upright is new.</li>
-      </ul>
+      <p>The upright body is 6061 aluminium to keep unsprung mass down. The wishbone brackets carry the highest loads, so they are EN24T steel (&sigma;<sub>y</sub>&nbsp;=&nbsp;650&nbsp;MPa). The steering bracket is 4&nbsp;mm aluminium, waterjet-cut and welded into a U shape.</p>
+      <p>I started from a solid block linking the mounting points, ran FEA, then took material out wherever the stress was low. I kept the bearing walls thick and filleted the brake-mount roots to ease stress concentrations. Only the bearings (two TIMKEN X30206M) and the bearing housing were carried over from the previous car.</p>
     </section>
 
     <section class="detail-section">
@@ -107,16 +104,45 @@
 
     <section class="detail-section">
       <h2>Limits of the analysis</h2>
-      <p>The bracket bolt holes were modelled as idealised fixed supports, which produces stress singularities: local peaks above the limit that come from the boundary condition rather than the part. These were excluded, and the main body was assessed against the 1.5 target. The better approach is a full bolted assembly with preload and frictional contact. It was attempted but not finished before the manufacturing deadline. The steering bracket deflected 1.255&nbsp;mm against the 1&nbsp;mm target; that was accepted because the load inputs were deliberately conservative and thicker material would have caused manufacturing problems.</p>
+      <p>The bracket bolt holes were modelled as idealised fixed supports, which produces stress singularities: local peaks above the limit that come from the boundary condition rather than the part. These were excluded, and the main body was assessed against the 1.5 target. The better approach is a full bolted assembly with preload and frictional contact. It was attempted but not finished before the manufacturing deadline.</p>
+      <p>The steering bracket deflected 1.255&nbsp;mm against the 1&nbsp;mm target; that was accepted because the load inputs were deliberately conservative and thicker material would have caused manufacturing problems.</p>
     </section>
 
     <section class="detail-section">
       <h2>Manufacture</h2>
-      <p>The upright bodies and wishbone brackets were CNC-machined in the department, and the bearings pressed in with a hydraulic press. Because of COVID-19, manufacturing could only start six weeks before the event, so the design was deliberately kept to geometry that could be machined in a single set-up.</p>
+      <p>The upright bodies and wishbone brackets were CNC-machined in the department, and the bearings pressed in with a hydraulic press. Because of COVID-19, we only had six weeks to make the parts, so I kept the shapes simple enough to machine in one set-up.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>What I'd do differently</h2>
+      <p>I would put more work into the simulations to optimise the upright further, and I would look again at the attachment points, including how they are modelled.</p>
     </section>
 
     <section class="detail-section">
       <h2>Other work on the car</h2>
+
+      <h3 class="subsection-title">Front and rear wings</h3>
+      <p>The 2020 team designed the wings for carbon fibre, but they were never made. We couldn&rsquo;t afford carbon fibre, so I kept the aerofoil shapes and redesigned the wings into something we could build.</p>
+      <p>The elements were 3D-printed in short sections. Aluminium tubes slide through them for support, and 6&nbsp;mm waterjet-cut aluminium endplates bolt into inserts in the tube ends to hold the assembly together. We went from 3&nbsp;mm to 6&nbsp;mm endplates to be sure of meeting the edge-radius rule.</p>
+      <p>The downforce loads came from the team&rsquo;s CFD. In the FEA, the highest stress in any element was 1.99&nbsp;MPa, a safety factor of about 30 against a target of 1.5, which is why 3D printing was an option. The rules allow 10&nbsp;mm of deflection under a 200&nbsp;N load spread over a small area. The simulations gave 7.28&nbsp;mm for the front wing and 5.69&nbsp;mm for the rear.</p>
+      <div class="photo-grid photo-grid--full">
+        <figure>
+          <a class="zoom" href="../assets/images/projects/fs-wing-front-exploded.webp" aria-label="Enlarge image">
+          <img class="img--fit" src="../assets/images/projects/fs-wing-front-exploded.webp"
+               alt="Exploded drawing of the right half of the front wing, showing the element sections, aluminium tubes, tube inserts and three endplates"
+               width="2000" height="1054" loading="lazy">
+          </a>
+          <figcaption>Front wing, right half: element sections, tubes, inserts and endplates</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../assets/images/projects/fs-wing-rear-exploded.webp" aria-label="Enlarge image">
+          <img class="img--fit" src="../assets/images/projects/fs-wing-rear-exploded.webp"
+               alt="Exploded drawing of the rear wing, showing the lower, mid and upper element sections, swan-neck elements, tubes and two endplates"
+               width="2000" height="815" loading="lazy">
+          </a>
+          <figcaption>Rear wing, with the two swan-neck elements it mounts from</figcaption>
+        </figure>
+      </div>
 
       <h3 class="subsection-title">Driver ergonomics and seat position</h3>
       <p>I set the driver position around the Formula Student rules. With the PERCY driver template in SolidWorks, I tried different seat positions, checked head clearance against the line between the main and front hoops, and tested mock-up driver controls against the driver model.</p>
@@ -195,13 +221,10 @@
       </div>
 
       <h3 class="subsection-title">Also on the car</h3>
-      <ul class="detail-list">
-        <li><strong>Wings</strong>: rebuilt the front and rear wings from the previous car&rsquo;s design and simplified them for manufacture, with waterjet-cut endplates, 3D-printed elements and tubes for support.</li>
-        <li><strong>Powertrain model</strong>: my third-year project was a <a href="ev-powertrain.html">Simulink model of the car&rsquo;s electric powertrain</a>.</li>
-      </ul>
+      <p>My third-year project was a <a href="ev-powertrain.html">Simulink model of the car&rsquo;s electric powertrain</a>.</p>
     </section>
 
-    <p class="detail-tools"><strong>Tools:</strong> SolidWorks, ANSYS Mechanical, CNC milling, waterjet cutting</p>
+    <p class="detail-tools"><strong>Tools:</strong> SolidWorks, ANSYS Mechanical, CNC milling, waterjet cutting, 3D printing</p>
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
 
   </main>

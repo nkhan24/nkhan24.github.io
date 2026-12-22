@@ -41,7 +41,7 @@
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
     <p class="eyebrow">Motorsport · Atlassian Williams F1 Team Gaming · 2022–2026</p>
     <h1 class="detail-title">Sim-Racing Performance Engineering</h1>
-    <p class="detail-lead">Volunteer performance engineer for the official Williams Racing esports team. I read telemetry and driver feedback, find where lap time is lost, and turn that into setup changes.</p>
+    <p class="detail-lead">Volunteer performance engineer for the official Williams Racing esports team. I read telemetry and driver feedback, found where lap time was being lost, and turned that into setup changes. What I enjoyed most was helping to build the team and supporting the drivers with their races and setups.</p>
     <figure class="figure figure--narrow">
       <img src="../assets/images/projects/wfg-esports-facility.webp"
            alt="Naeem holding an F1 wet-weather tyre at the Williams Esports facility, with racing simulators behind"
@@ -52,11 +52,11 @@
       <li><span class="hl-num">P4 ×2</span><span class="hl-text">Consecutive fourth-place finishes in the F1 Sim Racing Teams' Championship, against nine other teams</span></li>
       <li><span class="hl-num">20+</span><span class="hl-text">Circuits analysed for lap-time loss</span></li>
       <li><span class="hl-num">4+ yrs</span><span class="hl-text">With the team, January 2022 to August 2026</span></li>
-      <li><span class="hl-num">2</span><span class="hl-text">Disciplines: GTP endurance racing first, then the F1 game</span></li>
+      <li><span class="hl-num">22 of 24</span><span class="hl-text">Rounds with a top-10 points finish for the team, 2025 and 2026 seasons</span></li>
     </ol>
 
     <section class="detail-section">
-      <h2>What the role involves</h2>
+      <h2>What the role involved</h2>
       <ul class="detail-list">
         <li><strong>Lap-time analysis</strong>: comparing laps in MoTeC and the team's telemetry tools to find where time is lost, corner by corner.</li>
         <li><strong>Driver feedback</strong>: structured debriefs on balance, rotation, braking and traction, checked against what the data shows.</li>
@@ -123,7 +123,7 @@
         <li><strong>Repeatable</strong>: the balance shift per click matched Mexico within 3% (front wing 0.150 against 0.153 points per click; rear wing 0.104 against 0.102).</li>
         <li><strong>Offset explained</strong>: Bahrain sits about 0.57 points rearward. The ride-height fit from Mexico predicts 0.55 points from Bahrain's different ride heights.</li>
         <li><strong>Noise</strong>: Bahrain's straight made the load readings about ten times noisier, which is why Mexico is the reference track.</li>
-        <li><strong>Limits</strong>: air density is fixed at 1.293&nbsp;kg/m&sup3; because the game does not model it, and the drag figure depends on the mass and rolling resistance used. So C<sub>L</sub>A and C<sub>D</sub>A are for comparing settings, not real-world values. Aero balance and the load changes do not depend on those assumptions.</li>
+        <li><strong>Limits</strong>: air density is fixed at 1.293&nbsp;kg/m&sup3; because the game does not model it, so the lift and drag areas are for comparing settings, not real-world values.</li>
       </ul>
     </section>
 
@@ -169,7 +169,7 @@
       <p>The driver reported understeer in the slow corners. At low speed there is little aero load, so mechanical grip dominates and the anti-roll bars are the main tool. I stiffened the rear anti-roll bar by two clicks, close to the game's maximum. That makes the rear axle carry more of the roll moment, so more load moves from the inner to the outer rear tyre. Because tyre grip does not rise in proportion to load, the rear axle loses grip overall and the car rotates more. The expected cost is rear traction on exit.</p>      <p class="equation">M<sub>&phi;,r</sub> = K<sub>&phi;r</sub> / (K<sub>&phi;f</sub> + K<sub>&phi;r</sub>) &middot; m<sub>s</sub>a<sub>y</sub>h&prime;<br>
         F<sub>y,axle</sub> = 2F<sub>z0</sub>(&mu;<sub>0</sub> &minus; kF<sub>z0</sub>) &minus; 2k&Delta;F<sub>z</sub><sup>2</sup></p>
       <p>The total roll moment, m<sub>s</sub>a<sub>y</sub>h&prime;, is set by sprung mass, lateral acceleration and centre-of-gravity height above the roll axis, so an anti-roll bar cannot change it. A stiffer rear bar raises the rear's share of roll stiffness, K<sub>&phi;r</sub>, so the rear axle reacts more of that moment. Modelling tyre grip as falling with load, &mu;&nbsp;=&nbsp;&mu;<sub>0</sub>&nbsp;&minus;&nbsp;kF<sub>z</sub>, the rear axle's total lateral force drops with the square of the load transfer, &Delta;F<sub>z</sub>. Less grip at the rear relative to the front means more rotation.</p>
-      <p><strong>Result:</strong> minimum speed through the slow corners went up, and the throttle trace showed no noticeable traction problem on exit.</p>
+      <p><strong>Result:</strong> minimum speed through the slow corners went up by around 5&ndash;10&nbsp;km/h, and the throttle trace showed no noticeable traction problem on exit.</p>
     </section>
 
     <section class="detail-section">
@@ -184,7 +184,7 @@
 
     <section class="detail-section">
       <h2>Engineering races remotely</h2>
-      <p>Not every race is run from the team base. I also engineer races remotely, with the live broadcast, the team's voice channel and telemetry side by side.</p>
+      <p>Not every race is run from the team base. I also engineered races remotely, with the live broadcast, the team's voice channel and telemetry side by side.</p>
       <figure class="figure">
         <a href="../assets/images/projects/wfg-remote-psgl.webp" target="_blank" rel="noopener">
           <img src="../assets/images/projects/wfg-remote-psgl.webp"
