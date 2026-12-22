@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Steering Controller | Naeem Khan</title>
+  <meta name="description" content="MSc module assignment: two steering controllers for an automated vehicle, compared on response, stability margins and noise, with an observer to estimate what the sensor can't measure.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated Steering Controller | Naeem Khan">
+  <meta property="og:description" content="MSc module assignment: two steering controllers for an automated vehicle, compared on response, stability margins and noise, with an observer to estimate what the sensor can't measure.">
+  <meta property="og:url" content="https://nkhan24.github.io/projects/steering-controller.html">
+  <meta property="og:image" content="https://nkhan24.github.io/assets/images/projects/acs-steering-tracking.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261129">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="../index.html" class="nav-logo">NK</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="detail">
+
+    <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+    <p class="eyebrow">MSc Module &middot; Cranfield University &middot; October 2025</p>
+    <h1 class="detail-title">Automated Steering Controller</h1>
+    <p class="detail-lead">Two controllers that make an automated vehicle's steering follow a demand, and an observer that estimates what the sensor can't measure.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-steering-tracking.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-steering-tracking.webp"
+             alt="Simulink plot of measured steering angle against a stepped demand of 1 degree, minus 0.5 degrees and zero over six seconds. The noisy measured signal follows each step, with a small overshoot."
+             width="1253" height="692" loading="lazy">
+      </a>
+      <figcaption>My loop-shaped controller following sudden changes in steering demand, with the noisy sensor and disturbances switched on. Yellow is the demand, blue is the measured steering angle. Click to open full size</figcaption>
+    </figure>
+    <ol class="highlight-list detail-figures">
+      <li><span class="hl-num">78&deg;</span><span class="hl-text">PID phase margin, against a 60&deg; minimum</span></li>
+      <li><span class="hl-num">23&nbsp;dB</span><span class="hl-text">PID gain margin</span></li>
+      <li><span class="hl-num">35&deg;</span><span class="hl-text">Steering angle where the model saturates</span></li>
+      <li><span class="hl-num">6 of 9</span><span class="hl-text">States kept for the observer</span></li>
+    </ol>
+    <section class="detail-section">
+      <h2>The task</h2>
+      <p>This was an individual assignment in Automotive Control Systems. Cranfield supplied a vehicle model with a noisy steering sensor and disturbances I couldn't measure. The controller had to:</p>
+      <ul class="detail-list">
+        <li>respond faster than a set minimum response</li>
+        <li>settle within &plusmn;0.1&deg; of the demand, with no overshoot</li>
+        <li>keep a phase margin of at least 60&deg;, so it stays stable if the real system differs from the model</li>
+        <li>keep sensor noise out of the steering torque</li>
+      </ul>
+    </section>
+    <section class="detail-section">
+      <h2>Finding the limits of the model</h2>
+      <p>I wrote a MATLAB function to linearise the model, then compared the two with larger and larger torque steps. They matched at 1 and 10&nbsp;N&middot;m. At 20&nbsp;N&middot;m the full model stopped at 35&deg; while the linear one kept going. The controllers were designed on the linear model, so they only hold below that limit.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-steering-limit.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-steering-limit.webp"
+             alt="Simulink plot of steering angle for a 20 newton metre torque step. The full model stops at 35 degrees after about 1.6 seconds, while the linear model carries on to about 51 degrees."
+             width="1253" height="692" loading="lazy">
+      </a>
+      <figcaption>A 20&nbsp;N&middot;m torque step: the full model (yellow) stops at 35&deg;, the linear model (blue) carries on. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Two controllers</h2>
+      <ul class="detail-list">
+        <li><strong>Loop shaping</strong>: I built the controller up in stages on the Bode plot. Gain for speed, phase lead for stability, a lag to cut high-frequency noise and integral action to remove the steady error. A prefilter then smooths the demand to reduce overshoot.</li>
+        <li><strong>PID</strong>: a fixed structure, so I could only tune the gain, integral and derivative terms.</li>
+      </ul>
+      <p>I plotted every stage of each design on the same Bode plot, so I could see what each part added.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-stages-loop-shaping.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-stages-loop-shaping.webp"
+             alt="MATLAB Bode plot with five lines: the vehicle model alone, then the loop after adding gain, phase lead, lag and integral action in turn."
+             width="1253" height="622" loading="lazy">
+      </a>
+      <figcaption>Loop shaping in stages: vehicle model (red), then adding gain (light blue), phase lead (green), lag (pink) and integral action (yellow). Gain alone left an 18&deg; phase margin. Phase lead raised it to 79&deg;, and the final design has 70&deg;. Click to open full size</figcaption>
+    </figure>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-stages-pid.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-stages-pid.webp"
+             alt="MATLAB Bode plot with four lines: the vehicle model alone, then the loop after adding proportional, integral and derivative terms in turn."
+             width="1253" height="621" loading="lazy">
+      </a>
+      <figcaption>PID in stages: vehicle model (red), then proportional (light blue), integral (green) and derivative (pink). Adding the integral term cut the phase margin to 7&deg;, and the derivative term brought it back up to 78&deg;. Click to open full size</figcaption>
+    </figure>
+      <p>I then checked how close each final design was to going unstable. The dot on the top graph marks the gain margin: how far the gain sits below 0&nbsp;dB where the phase reaches &minus;180&deg;. The dot on the bottom graph marks the phase margin: how far the phase sits above &minus;180&deg; where the gain crosses 0&nbsp;dB.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-bode-loop-shaping.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-bode-loop-shaping.webp"
+             alt="MATLAB Bode plot of the loop-shaped design, with a gain margin of 21.1 decibels at 96 radians per second and a phase margin of 70.2 degrees at 13.2 radians per second."
+             width="1253" height="623" loading="lazy">
+      </a>
+      <figcaption>Loop shaping: 21.1&nbsp;dB gain margin and 70.2&deg; phase margin. Click to open full size</figcaption>
+    </figure>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-bode-pid.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-bode-pid.webp"
+             alt="MATLAB Bode plot of the PID design, with a gain margin of 23.2 decibels at 204 radians per second and a phase margin of 77.6 degrees at 24.1 radians per second."
+             width="1253" height="621" loading="lazy">
+      </a>
+      <figcaption>PID: 23.2&nbsp;dB gain margin and 77.6&deg; phase margin. Click to open full size</figcaption>
+    </figure>
+      <table class="data-table">
+        <thead><tr><th scope="col">Linear model, no prefilter</th><th scope="col">Loop shaping</th><th scope="col">PID</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Phase margin</th><td>70&deg;</td><td>78&deg;</td></tr>
+          <tr><th scope="row">Gain margin</th><td>21&nbsp;dB</td><td>23&nbsp;dB</td></tr>
+          <tr><th scope="row">Rise time</th><td>0.10&nbsp;s</td><td>0.07&nbsp;s</td></tr>
+          <tr><th scope="row">Overshoot</th><td>6.7%</td><td>0.1%</td></tr>
+          <tr><th scope="row">Torque signal (full simulation)</th><td>Smoother</td><td>Noisier</td></tr>
+        </tbody>
+      </table>
+      <p>PID looks better on most rows, but the full simulation was closer. With sudden steps, the loop-shaped controller overshot by 0.15&ndash;0.2&deg; on the largest one, even with the prefilter, while PID settled up to about 0.1&deg; off the demand and took slightly longer to get there. The PID's derivative term also reacts to sensor noise and passes it into the steering torque. Neither was best at everything.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-torque-loop-shaping.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-torque-loop-shaping.webp"
+             alt="Simulink plot of motor torque and steering angle over six seconds with the loop-shaped controller. The torque is smooth between the steering movements."
+             width="1253" height="694" loading="lazy">
+      </a>
+      <figcaption>Loop shaping with the prefilter, full simulation. Top: motor torque. Bottom: steering angle (red) against the demand (pink) and the slowest acceptable response (light blue). Click to open full size</figcaption>
+    </figure>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-torque-pid.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-torque-pid.webp"
+             alt="The same Simulink plot with the PID controller. The steering follows the demand, but the torque is noisy throughout."
+             width="1253" height="694" loading="lazy">
+      </a>
+      <figcaption>PID in the same test. The steering still follows the demand, but the motor torque is much noisier. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>Estimating what the sensor can't see</h2>
+      <p>The sensor only measures steering angle. I built a Luenberger observer to estimate the rest, such as sideways velocity and yaw rate. I left out yaw angle and north and east position because they don't affect the steering output, which took it from nine states to six.</p>
+      <p>I first made the observer 10 times faster than the vehicle model, but it amplified the sensor noise and the estimates were unusable. At 5 times they were much clearer, though still noisy.</p>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-observer-10x.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-observer-10x.webp"
+             alt="Six Simulink plots of estimated against actual states with the observer 10 times faster than the model. Noise covers the velocity and yaw rate plots completely."
+             width="1253" height="693" loading="lazy">
+      </a>
+      <figcaption>Observer 10 times faster: noise hides sideways velocity and yaw rate (top two). Yellow is the estimate, blue is the actual value. Click to open full size</figcaption>
+    </figure>
+    <figure class="figure figure--chart">
+      <a href="../assets/images/projects/acs-observer-5x.webp" target="_blank" rel="noopener">
+        <img src="../assets/images/projects/acs-observer-5x.webp"
+             alt="The same six plots with the observer 5 times faster than the model. The velocity and yaw rate estimates now follow the actual values, with some noise."
+             width="1253" height="691" loading="lazy">
+      </a>
+      <figcaption>Observer 5 times faster: the same estimates now follow the actual values. Click to open full size</figcaption>
+    </figure>
+    </section>
+    <section class="detail-section">
+      <h2>What was hard</h2>
+      <p>Getting to the targets. I would make a small change to a controller and the result would barely move, so it was hard to tell which setting mattered most.</p>
+    </section>
+    <section class="detail-section">
+      <h2>What I'd do differently</h2>
+      <p>Spend more time on how sensitive the result is to each setting. I compared each stage of the design on one graph, but not different values of the same setting. I would change one value at a time and plot the responses together, so the effect of each change is easy to see.</p>
+    </section>
+    <p class="detail-tools"><strong>Tools:</strong> MATLAB, Simulink</p>
+    <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+
+  </main>
+  <script src="../js/main.js?v=20261129"></script>
+</body>
+</html>
