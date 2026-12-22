@@ -19,7 +19,7 @@ Engineering portfolio of Naeem Khan: vehicle dynamics, driver-in-the-loop simula
 | `projects/wind-tunnel.html` | Cranfield Automotive Aerodynamics: base-pressure analysis and DrivAer ride-height sweep |
 | `projects/aeromap-regression.html` | Personal: F1 25 aero map regression in Python (links to the GitHub repo) |
 | `projects/quadricycle-braking.html` | Personal: quadricycle concept vehicle, staged EV design and brake balance model (in progress) |
-| `projects/quarter-car.html` | Personal: quarter-car active suspension in MATLAB and Simulink (in progress) |
+| `projects/quarter-car.html` | Personal: quarter-car suspension model in MATLAB and Simulink (in progress) |
 | `projects/wishbone-reanalysis.html` | Personal: double wishbone re-analysis in ANSYS and open-source FEA (in progress) |
 
 ## How it is built

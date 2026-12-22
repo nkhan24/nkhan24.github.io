@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quarter-Car Active Suspension | Naeem Khan</title>
-  <meta name="description" content="Personal project: a quarter-car suspension model built in MATLAB and Simulink, with a bump test, a passive spring and damper design map and seven-signal verification, as the base for an active suspension controller.">
+  <title>Quarter-Car Suspension Model | Naeem Khan</title>
+  <meta name="description" content="Personal project: a quarter-car suspension model in MATLAB and Simulink, with a bump test, a spring and damper design map and an actuator force input, built to learn suspension modelling and control.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Quarter-Car Active Suspension | Naeem Khan">
-  <meta property="og:description" content="Personal project: a quarter-car suspension model built in MATLAB and Simulink, with a bump test, a passive spring and damper design map and seven-signal verification, as the base for an active suspension controller.">
+  <meta property="og:title" content="Quarter-Car Suspension Model | Naeem Khan">
+  <meta property="og:description" content="Personal project: a quarter-car suspension model in MATLAB and Simulink, with a bump test, a spring and damper design map and an actuator force input, built to learn suspension modelling and control.">
   <meta property="og:url" content="https://nkhan24.github.io/projects/quarter-car.html">
   <meta property="og:image" content="https://nkhan24.github.io/assets/images/projects/quarter-car-design-map.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,8 +40,8 @@
 
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
     <p class="eyebrow">Personal project · MATLAB and Simulink · December 2026 &ndash; present</p>
-    <h1 class="detail-title">Quarter-Car Active Suspension</h1>
-    <p class="detail-lead">How much can suspension tuning reduce body acceleration while keeping tyre load and suspension travel under control? I am building up to an active suspension controller, starting with a passive model I can trust.</p>
+    <h1 class="detail-title">Quarter-Car Suspension Model</h1>
+    <p class="detail-lead">I started this to learn suspension modelling and how control systems are applied to it. So far I have a passive quarter-car model in MATLAB and Simulink, with an actuator force added ready for a controller.</p>
     <figure class="figure figure--chart">
       <a href="../assets/images/projects/quarter-car-design-map.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/quarter-car-design-map.webp"
@@ -53,12 +53,10 @@
     <ol class="highlight-list detail-figures">
       <li><span class="hl-num">88</span><span class="hl-text">Spring and damper combinations mapped: 11 stiffnesses and eight damping ratios</span></li>
       <li><span class="hl-num">0.623&nbsp;m/s&sup2;</span><span class="hl-text">Baseline weighted RMS body acceleration on a smooth highway at 30&nbsp;m/s</span></li>
-      <li><span class="hl-num">7</span><span class="hl-text">Signals compared between MATLAB and Simulink at 3,001 time points, all within tolerance</span></li>
-      <li><span class="hl-num">1,827&nbsp;N</span><span class="hl-text">Force-balance error that exposed a logging mistake, fixed to 2&nbsp;&times;&nbsp;10<sup>&minus;13</sup>&nbsp;N</span></li>
     </ol>
     <section class="detail-section">
       <h2>The model</h2>
-      <p>I derived the vertical force balances and built the same quarter-car twice: as MATLAB code and as a Simulink diagram. A spring and damper connect a 300&nbsp;kg body to a 60&nbsp;kg wheel assembly, and a linear tyre spring connects the wheel to the road. Suspension stiffness is 16,000&nbsp;N/m, damping 1,000&nbsp;N&middot;s/m and tyre stiffness 190,000&nbsp;N/m. That puts the body mode near 1.1&nbsp;Hz and wheel hop near 9.3&nbsp;Hz, with a damping ratio of about 0.23. The model assumes the tyre never leaves the road and leaves out pitch, roll and the seat.</p>
+      <p>I derived the vertical force balances and built the same quarter-car twice: as MATLAB code and as a Simulink diagram. A spring and damper connect a 300&nbsp;kg body to a 60&nbsp;kg wheel assembly, and a linear tyre spring connects the wheel to the road. Suspension stiffness is 16,000&nbsp;N/m, damping 1,000&nbsp;N&middot;s/m and tyre stiffness 190,000&nbsp;N/m. That puts the body mode near 1.1&nbsp;Hz and wheel hop near 9.3&nbsp;Hz, with a damping ratio of about 0.23. The tyre force comes from the tyre's stiffness and the height difference between the road and the wheel. The model assumes the tyre never leaves the road and leaves out pitch, roll and the seat.</p>
       <p class="equation">m<sub>s</sub>z&#776;<sub>s</sub> = &minus;k<sub>s</sub>(z<sub>s</sub> &minus; z<sub>u</sub>) &minus; c<sub>s</sub>(z&#775;<sub>s</sub> &minus; z&#775;<sub>u</sub>) + F<sub>a</sub><br>
         m<sub>u</sub>z&#776;<sub>u</sub> = k<sub>s</sub>(z<sub>s</sub> &minus; z<sub>u</sub>) + c<sub>s</sub>(z&#775;<sub>s</sub> &minus; z&#775;<sub>u</sub>) + k<sub>t</sub>(z<sub>r</sub> &minus; z<sub>u</sub>) &minus; F<sub>a</sub></p>
       <p class="var-list">z<sub>s</sub>, z<sub>u</sub>: body and wheel displacement from static equilibrium, up positive. z<sub>r</sub>: road height. F<sub>a</sub>: actuator force, pushing the body up and the wheel down (zero for the passive car).</p>
@@ -73,7 +71,6 @@
           <p class="equation">f<sub>body</sub> &asymp; <span class="frac"><span>1</span><span>2&pi;</span></span>&radic;<span class="sqrt">K<sub>r</sub>/m<sub>s</sub></span> = <span class="frac"><span>1</span><span>2&pi;</span></span>&radic;<span class="sqrt">14,757/300</span> = 1.12&nbsp;Hz</p>
           <h4>Wheel hop</h4>
           <p class="equation">f<sub>hop</sub> &asymp; <span class="frac"><span>1</span><span>2&pi;</span></span>&radic;<span class="sqrt">(k<sub>s</sub> + k<sub>t</sub>)/m<sub>u</sub></span> = <span class="frac"><span>1</span><span>2&pi;</span></span>&radic;<span class="sqrt">206,000/60</span> = 9.33&nbsp;Hz</p>
-          <p>Solving the full two-mass eigenvalue problem gives the same 1.12 and 9.33&nbsp;Hz, because the two modes are far apart.</p>
           <h4>Damping ratio</h4>
           <p class="equation">&zeta; = <span class="frac"><span>c<sub>s</sub></span><span>2&radic;<span class='sqrt'>k<sub>s</sub> m<sub>s</sub></span></span></span> = <span class="frac"><span>1,000</span><span>2&radic;<span class='sqrt'>16,000 &times; 300</span></span></span> = 0.228</p>
           <p>The design map turns each target damping ratio back into a damper rate with c<sub>s</sub> = 2&zeta;&radic;<span class="sqrt">k<sub>s</sub>m<sub>s</sub></span>.</p>
@@ -82,28 +79,21 @@
     </section>
     <section class="detail-section">
       <h2>A 10&nbsp;mm bump</h2>
-      <p>A smooth 10&nbsp;mm bump is crossed between 0.50 and 0.60&nbsp;s. The body peaks at 2.053&nbsp;m/s&sup2;, the suspension travels 11.86&nbsp;mm and the tyre load drops to 1,704&nbsp;N from its static 3,532&nbsp;N, so the tyre stays on the road with margin.</p>
+      <p>A smooth 10&nbsp;mm bump is crossed between 0.50 and 0.60&nbsp;s. The body peaks at 2.053&nbsp;m/s&sup2;, the suspension travels 11.86&nbsp;mm and the tyre load drops to 1,704&nbsp;N from its static 3,532&nbsp;N. It never reaches zero, so the tyre stays on the road.</p>
       <p class="equation">z<sub>r</sub>(t) = <span class="frac"><span>h</span><span>2</span></span>[1 &minus; cos(<span class="frac"><span>2&pi;(t &minus; t<sub>0</sub>)</span><span>T</span></span>)], &nbsp; t<sub>0</sub> &le; t &le; t<sub>0</sub> + T</p>
       <p class="var-list">h = 10&nbsp;mm, t<sub>0</sub> = 0.50&nbsp;s, T = 0.10&nbsp;s. The road is flat outside the bump. Both solvers integrate the equations of motion from rest at static equilibrium.</p>
-      <details class="working">
-        <summary>Show the working: tyre load over the bump</summary>
-        <div class="working-body">
-          <p>The dynamic tyre load is k<sub>t</sub>(z<sub>r</sub> &minus; z<sub>u</sub>), added to the static 3,531.6&nbsp;N:</p>
-          <p class="equation">F<sub>z,min</sub> = 3,531.6 &minus; 1,827.2 = 1,704.4&nbsp;N &nbsp;&rArr;&nbsp; the tyre loses 52% of its static load at worst, but never reaches zero</p>
-        </div>
-      </details>
       <figure class="figure figure--chart">
         <a href="../assets/images/projects/quarter-car-bump.webp" target="_blank" rel="noopener">
           <img src="../assets/images/projects/quarter-car-bump.webp"
                alt="Four stacked plots against time for the 10 mm bump: road height, body acceleration peaking near 2 m/s squared, suspension travel peaking near 12 mm, and tyre load dipping to about 1700 N, with MATLAB and Simulink traces on top of each other"
                width="1600" height="1272" loading="lazy">
         </a>
-        <figcaption>Bump response. The MATLAB (blue) and Simulink (red, dashed) traces sit on top of each other</figcaption>
+        <figcaption>Bump response. MATLAB in blue, Simulink in red dashes</figcaption>
       </figure>
     </section>
     <section class="detail-section">
-      <h2>Mapping the passive trade-off</h2>
-      <p>A softer, lighter-damped suspension smooths the ride but lets tyre load and suspension travel vary more. To see the trade-off, I put a smooth-highway road roughness spectrum at 30&nbsp;m/s through the model over 0.1&ndash;30&nbsp;Hz for every spring and damper pair. Body acceleration is weighted to how sensitive people are to vertical vibration (ISO&nbsp;2631-1 W<sub>k</sub>).</p>
+      <h2>Spring and damper trade-off</h2>
+      <p>The design map shows how spring stiffness and damping ratio affect three things: body acceleration, suspension travel and road holding, which I judge by how much the tyre load varies. Every point uses the same smooth highway at 30&nbsp;m/s, over 0.1&ndash;30&nbsp;Hz. Body acceleration is weighted for how sensitive people are to vertical vibration (ISO&nbsp;2631-1 W<sub>k</sub>).</p>
       <p class="equation">G(&psi;) = A&psi;<sup>&minus;n</sup>, &nbsp; S<sub>zr</sub>(f) = <span class="frac"><span>G(f/V)</span><span>V</span></span>, &nbsp; &sigma; = &radic;<span class="sqrt">&int;<sub>0.1</sub><sup>30</sup> |H(f)|<sup>2</sup> W<sub>k</sub>(f)<sup>2</sup> S<sub>zr</sub>(f) df</span></p>
       <p class="var-list">&psi;: road wavenumber (cycles/m). A = 4.8 &times; 10<sup>&minus;7</sup>, n = 2.1 for a smooth highway. V = 30&nbsp;m/s. H(f): the model's response per unit road input. W<sub>k</sub>: the ISO&nbsp;2631-1 vertical comfort weighting, set to 1 for travel and tyre load.</p>
       <details class="working">
@@ -117,37 +107,30 @@
           <p class="equation">body acceleration = &minus;&omega;<sup>2</sup>Z<sub>s</sub>, &nbsp; travel = Z<sub>s</sub> &minus; Z<sub>u</sub>, &nbsp; dynamic tyre load = k<sub>t</sub>(1 &minus; Z<sub>u</sub>)</p>
           <h4>Baseline result</h4>
           <p class="equation">&sigma;<sub>a</sub> = 0.736&nbsp;m/s&sup2; unweighted, &nbsp; 0.623&nbsp;m/s&sup2; with W<sub>k</sub> &nbsp;&nbsp; &sigma;<sub>travel</sub> = 8.25&nbsp;mm &nbsp;&nbsp; &sigma;<sub>tyre</sub> = 567&nbsp;N</p>
-          <p>The weighting lowers body acceleration by about 15%. About 38% of the unweighted mean square sits below 3&nbsp;Hz, around the 1.1&nbsp;Hz body mode, which W<sub>k</sub> counts at roughly half weight. Most of the rest sits around the 9.3&nbsp;Hz wheel-hop mode, which it counts almost in full. Repeating the same solve for 11 stiffnesses and eight damping ratios gives the 88 points on the map.</p>
+          <p>Repeating the same solve for 11 stiffnesses and eight damping ratios gives the 88 points on the map.</p>
         </div>
       </details>
-      <p>The baseline gives 0.623&nbsp;m/s&sup2; weighted body acceleration, 8.25&nbsp;mm suspension travel and 567&nbsp;N dynamic tyre load, all RMS. The softest point on the map cuts body acceleration to 0.471&nbsp;m/s&sup2;, but tyre load variation rises to 775&nbsp;N and travel to 11.6&nbsp;mm. A passive suspension can only trade one against the other; an active one has to do better on both. Body acceleration is only a proxy for comfort: I haven't measured how people feel it.</p>
+      <p>Making the spring stiffer or adding damping raises body acceleration, but cuts suspension travel and tyre load variation. For example, at the baseline spring stiffness:</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Damping ratio</th><th>Body acceleration (weighted)</th><th>Suspension travel</th><th>Tyre load variation</th></tr></thead>
+          <tbody>
+            <tr><td>0.15</td><td>0.562&nbsp;m/s&sup2;</td><td>10.21&nbsp;mm</td><td>680&nbsp;N</td></tr>
+            <tr><td>0.23 (baseline)</td><td>0.623&nbsp;m/s&sup2;</td><td>8.25&nbsp;mm</td><td>567&nbsp;N</td></tr>
+            <tr><td>0.45</td><td>0.806&nbsp;m/s&sup2;</td><td>5.85&nbsp;mm</td><td>467&nbsp;N</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All values are RMS. The baseline is already close to the best the passive car can do in this sweep: only one of the other 87 points beats it on all three, and by about 1%.</p>
     </section>
     <section class="detail-section">
-      <h2>A missing force in a logged signal</h2>
-      <p>One logged wheel acceleration used only the suspension force and left out the tyre force. The body response still looked right, so the mistake was easy to miss. Checking the overall force balance showed a peak error of 1,827&nbsp;N, the same size as the peak dynamic tyre load. Logging the signal that actually feeds the wheel velocity integrator brought the error down to 2&nbsp;&times;&nbsp;10<sup>&minus;13</sup>&nbsp;N.</p>
-      <p>Adding the two equations of motion cancels the suspension and actuator forces, because they act equally and oppositely on the two masses. Only the tyre force is left:</p>
-      <p class="equation">m<sub>s</sub>z&#776;<sub>s</sub> + m<sub>u</sub>z&#776;<sub>u</sub> = k<sub>t</sub>(z<sub>r</sub> &minus; z<sub>u</sub>)</p>
-      <p>A logged wheel acceleration without the tyre term breaks this balance by exactly the dynamic tyre load, which peaks at 1,827&nbsp;N on this bump. That is why the error was the same size as the tyre load.</p>
-      <figure class="figure figure--chart">
-        <a href="../assets/images/projects/quarter-car-logging-check.webp" target="_blank" rel="noopener">
-          <img src="../assets/images/projects/quarter-car-logging-check.webp"
-               alt="Wheel acceleration during the bump: the correct signal including tyre force swings between about minus 29 and plus 27 m/s squared, while the mistaken signal without tyre force swings only about plus and minus 10"
-               width="1172" height="585" loading="lazy">
-        </a>
-        <figcaption>Wheel acceleration with the tyre force (blue) and the earlier logged signal without it (orange)</figcaption>
-      </figure>
+      <h2>Adding the actuator</h2>
+      <p>I added an ideal actuator force to a separate copy of the passive model. It pushes the body up and the wheel down. I tested it with a constant 300&nbsp;N, which raised peak travel over the bump from 11.86 to 33.33&nbsp;mm. That confirms the force acts in the right direction. There is no feedback controller yet.</p>
     </section>
     <section class="detail-section">
-      <h2>How I checked it</h2>
-      <ul class="detail-list">
-        <li><strong>Two implementations</strong>: I compared seven signals from MATLAB (ode45) and Simulink (ode4) at 3,001 common time points. All passed their tolerances, with and without actuator force.</li>
-        <li><strong>Actuator direction</strong>: I added an ideal actuator that pushes the body up and the wheel down. A constant 300&nbsp;N, switched on at time zero, raised peak travel from 11.86 to 33.33&nbsp;mm. In steady state the force alone stretches the suspension by F<sub>a</sub>/k<sub>s</sub> = 300/16,000 = 18.75&nbsp;mm; the rest comes from switching it on suddenly and from the bump. This only checks that the force acts the right way. It isn't a controller result.</li>
-      </ul>
-      <p>Agreement between models checks the code. It doesn't show how a real car would behave; that would need measured vehicle data.</p>
-    </section>
-    <section class="detail-section">
-      <h2>Next steps</h2>
-      <p>I am at stage 4.3 of 10. Next I will compare model predictive control (MPC) using an ideal actuator force with the passive baseline, then test whether seeing the road ahead (preview) helps. After that: a hydraulic actuator model with force limits, robustness checks, and later a half-car model with pitch.</p>
+      <h2>Limits and next steps</h2>
+      <p>This is a modelling project only. There is no test data behind it and I don't plan any physical testing.</p>
+      <p>Next I will add a model predictive controller (MPC) and compare it with the passive baseline, then see whether giving it the road ahead helps. After that come a hydraulic actuator with force limits and a half-car model with pitch.</p>
     </section>
     <section class="detail-section">
       <h2>Sources and help</h2>
