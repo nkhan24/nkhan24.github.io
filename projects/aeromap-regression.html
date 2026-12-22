@@ -39,9 +39,9 @@
   <main class="detail">
 
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
-    <p class="eyebrow">Personal project · Python · October 2026</p>
+    <p class="eyebrow">Personal project · Track testing 2025 · Python analysis October 2026</p>
     <h1 class="detail-title">F1&nbsp;25 Aero Map Regression</h1>
-    <p class="detail-lead">Separating the effects of front and rear ride height on axle downforce, and testing whether the model predicts or just fits.</p>
+    <p class="detail-lead">Working out how front and rear ride height change the downforce on each axle in F1&nbsp;25, using my own test runs.</p>
     <ol class="highlight-list detail-figures">
       <li><span class="hl-num">0.9998</span><span class="hl-text">R&sup2; of the front-axle model (rear axle 0.997)</span></li>
       <li><span class="hl-num">4.6&nbsp;N</span><span class="hl-text">Front-axle error on points the model never saw, against 6.2&nbsp;N for a curved model</span></li>
@@ -49,8 +49,13 @@
       <li><span class="hl-num">Public</span><span class="hl-text">Code, data, tests and results on GitHub</span></li>
     </ol>
     <section class="detail-section">
-      <h2>The problem</h2>
-      <p>My <a href="williams-simracing.html">F1&nbsp;25 aero map</a> showed that changing the static ride height at one end of the car also moved the dynamic ride height at the other end. So a simple one-variable sweep mixes two effects. I used a two-variable regression to separate how much downforce each axle gains or loses per millimetre of front and of rear ride height.</p>
+      <h2>Why I did it</h2>
+      <p>I wanted to know how the game sets up its aerodynamics, and which direction to take when developing a setup. I ran the tests when F1&nbsp;25 came out in 2025, and came back to the data in October 2026 to analyse it in Python.</p>
+      <p>The <a href="williams-simracing.html">original aero map</a> showed that changing the ride height at one end of the car also moved the other end, so a simple sweep mixes two effects. I used a two-variable regression to separate them.</p>
+    </section>
+    <section class="detail-section">
+      <h2>The hardest part</h2>
+      <p>The hardest part was making sense of the values. F1&nbsp;25 is not a full simulator, so I wouldn't expect a realistic lift-to-drag ratio from it. I use the numbers to compare one setup with another, not as real aerodynamic data.</p>
     </section>
     <section class="detail-section">
       <h2>Results</h2>
@@ -63,11 +68,11 @@
           </tbody>
         </table>
       </div>
-      <p>Raising the front by 1&nbsp;mm costs about 42&nbsp;N of front downforce, while raising the rear by 1&nbsp;mm adds about 6&nbsp;N at the front. The rear axle loses about 14&nbsp;N per mm of ride height at either end.</p>
+      <p>Raising the front by 1&nbsp;mm costs about 42&nbsp;N of front downforce, while raising the rear by 1&nbsp;mm adds about 6&nbsp;N at the front. The rear axle loses about 14&nbsp;N per mm of ride height at either end. For setup work, that makes front ride height the bigger change of the two.</p>
     </section>
     <section class="detail-section">
-      <h2>Testing the model, not just fitting it</h2>
-      <p>A curved (quadratic) model fitted the training data better, so I checked whether it actually predicts better. With leave-one-out cross-validation, each point is predicted by a model that never saw it.</p>
+      <h2>Checking the model</h2>
+      <p>A curved (quadratic) model fitted the training data better, so I checked whether it also predicts better. With leave-one-out cross-validation, each point is predicted by a model that never saw it.</p>
     <figure class="figure figure--chart">
       <a href="../assets/images/projects/aeromap-cv-error.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/aeromap-cv-error.webp"
@@ -83,8 +88,8 @@
       </ul>
     </section>
     <section class="detail-section">
-      <h2>Next steps</h2>
-      <p>More test points, especially at the ends of the range, laid out as a grid of front and rear ride heights, with repeat runs to measure the noise.</p>
+      <h2>What I'd do differently</h2>
+      <p>The project is finished. If I ran it again, I would test more points, especially at the ends of the range, laid out as a grid of front and rear ride heights, and repeat some runs to measure the noise.</p>
     </section>
     <section class="detail-section">
       <h2>Code</h2>
