@@ -30,7 +30,7 @@ projects/               one page per project
 css/style.css           all styles (design tokens at the top)
 js/main.js              phone menu and copy-email button
 assets/images/projects/ web-ready images (WebP)
-assets/pdf/             CV
+assets/pdf/             Project posters
 tools/                  Python scripts for images and charts
 ```
 
