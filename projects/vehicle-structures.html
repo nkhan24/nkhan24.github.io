@@ -73,7 +73,7 @@
     </figure>
       <ul class="detail-list">
         <li><strong>Without cost and recycling</strong>, carbon fibre composite ranked first. <strong>With cost and recycling</strong>, 6061-T6 aluminium ranked first. <strong>With manufacturing energy</strong>, AISI 4130 steel ranked first.</li>
-        <li><strong>Choice: 6061-T6 aluminium.</strong> Its stiffness-to-weight index was 96.9 against 59.2 for steel, and its strength-to-weight index 6.13 against 2.73. Overall it ranked close to the steel, and the lower mass cuts emissions over the vehicle's life.</li>
+        <li><strong>Choice: 6061-T6 aluminium.</strong> I went with the cost and recycling weighting because I was thinking about putting the arms into production. Its stiffness-to-weight index was 96.9 against 59.2 for steel, and its strength-to-weight index 6.13 against 2.73. Overall it ranked close to the steel, and the lower mass cuts emissions over the vehicle's life.</li>
       </ul>
     </section>
     <section class="detail-section">
@@ -87,7 +87,7 @@
       </a>
       <figcaption>Free-body diagram of the suspension. Click to open full size</figcaption>
     </figure>
-      <p>The full system has seven unknowns and three equilibrium equations, so it is statically indeterminate. Taken alone, the upper arm is determinate with three unknowns. The lower arm has four, because the spring force is also unknown.</p>
+      <p>The full system has seven unknowns and three equilibrium equations, so it is statically indeterminate as a whole. I isolated the two arms to work through it. On its own, the upper arm has three unknowns and can be solved. The lower arm has four, because the spring force is also unknown.</p>
     </section>
     <section class="detail-section">
       <h2>Topology optimisation</h2>
@@ -104,13 +104,14 @@
     <section class="detail-section">
       <h2>Fatigue check</h2>
       <p>I ran a high-cycle S&ndash;N fatigue analysis in HyperLife with a fully reversed stress ratio (R&nbsp;=&nbsp;&minus;1) as the worst case. Cyclic loads came from WLTP drive-cycle accelerations applied to the corner mass, with a 1.5 factor on top. A 30-year life at 15,000 miles a year gives the target of 31,126 cycles.</p>
-      <p>The arms passed the target, but I don't trust the margin. WLTP is a smooth emissions cycle: it has no potholes, kerb strikes or hard braking events, and those set fatigue damage in a real suspension. A 30-year target is also long for a suspension arm. That doubt is why I am <a href="wishbone-reanalysis.html">re-running this study in open-source tools</a>.</p>
+      <p>The arms passed the target, but I have doubts about the result. WLTP is a smooth emissions cycle with no potholes, kerb strikes or hard braking, which are what set fatigue damage in a real suspension. A 30-year target is also long for a suspension arm.</p>
     </section>
     <section class="detail-section">
-      <h2>What I'd do differently</h2>
+      <h2>What I want to do next</h2>
+      <p>I want to redo this assignment as a new project and take the feedback on board. I no longer have access to all the software I used at Cranfield, but I do have SolidWorks and ANSYS, so I can re-evaluate the arms and report the results more carefully.</p>
       <ul class="detail-list">
-        <li><strong>Use the performance index to screen, not to decide.</strong> The marker's feedback was that I used it for the final choice when it belongs at the filtering stage.</li>
-        <li><strong>Build the fatigue load spectrum from road events</strong>, not a drive cycle, and discuss the fatigue result in more depth.</li>
+        <li>Use the performance index earlier, to filter materials. My marker pointed out that I used it to make the final choice.</li>
+        <li>Base the fatigue loads on potholes, kerb strikes and hard braking, and discuss the fatigue result in more depth.</li>
       </ul>
     </section>
     <p class="detail-tools"><strong>Tools:</strong> Granta, HyperMesh, OptiStruct, HyperLife, CATIA V5, Excel</p>
