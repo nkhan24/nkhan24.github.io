@@ -121,12 +121,12 @@
       <h2>Modelling the tyre without test data</h2>
       <p>There was no measured force-slip data for this tyre, so a Magic Formula fit wasn't possible. CarMaker could generate a tyre model, but the software itself flagged it as not validated. I used a linear model instead (F<sub>y</sub>&nbsp;=&nbsp;C<sub>&alpha;</sub>&nbsp;&alpha;, with C<sub>&alpha;</sub>&nbsp;=&nbsp;nF<sub>z</sub>), sweeping the normalised cornering coefficient across the typical passenger-car range at unladen (450&nbsp;kg), part-laden (650&nbsp;kg) and fully laden (800&nbsp;kg) mass.</p>
       <p class="equation">n = 0.15 &plusmn; 0.04&nbsp;deg<sup>&minus;1</sup> &nbsp;&rArr;&nbsp; C<sub>&alpha;</sub> uncertainty &asymp; &plusmn;27%</p>
-      <p>The main lesson was treating cornering stiffness as the <em>output of a method</em> with its own uncertainty, not a single number to look up. A sidewall-geometry regression (Hewson, 2005) gave &plusmn;30%, and a distribution across typical passenger cars (Gillespie, 1992) gave &plusmn;27%. The two methods aren't interchangeable, and neither captures how stiffness changes with vertical load. So the analysis was limited to primary handling, and the uncertainty band was carried into the ride-dynamics engineer's understeer-gradient work rather than hidden.</p>
+      <p>With no test data, cornering stiffness had to be estimated, so I used two published methods and kept the range they gave. A sidewall-geometry regression (Hewson, 2005) gave &plusmn;30%, and a distribution across typical passenger cars (Gillespie, 1992) gave &plusmn;27%. The two methods aren't interchangeable, and neither captures how stiffness changes with vertical load. So the analysis was limited to primary handling, and that range was the starting point for the handling cases below.</p>
     </section>
 
     <section class="detail-section">
-      <h2>What the stiffness band means for handling</h2>
-      <p>I ran the low, nominal and upper ends of the cornering-stiffness band through a steady-state (bicycle) handling model in MATLAB, at the 55/45 weight distribution. The quadricycle understeers in all three cases, so the result doesn't depend on which end of the band is right.</p>
+      <h2>Handling cases</h2>
+      <p>Working with the ride modelling engineer, I ran low, nominal and upper cornering stiffness cases through a steady-state (bicycle) handling model in MATLAB, at the 55/45 weight distribution. The quadricycle understeers in all three.</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Cornering stiffness case</th><th>Understeer gradient</th><th>Characteristic speed</th><th>Yaw-rate gain at 90&nbsp;km/h</th></tr></thead>
@@ -137,18 +137,15 @@
           </tbody>
         </table>
       </div>
-      <p>The characteristic speed is where the car responds most strongly to steering. At 90&nbsp;km/h the yaw-rate gain sits well below the 12.5&nbsp;s<sup>&minus;1</sup> a neutral-steer car would have. As a check, all three characteristic speeds give the same wheelbase of about 2.0&nbsp;m.</p>
+      <p>The characteristic speed is where the car responds most strongly to steering. At 90&nbsp;km/h the yaw-rate gain sits well below the 12.5&nbsp;s<sup>&minus;1</sup> a neutral-steer car would have.</p>
       <p class="equation">K = <span class="frac"><span>W<sub>f</sub></span><span>C<sub>&alpha;f</sub></span></span> &minus; <span class="frac"><span>W<sub>r</sub></span><span>C<sub>&alpha;r</sub></span></span>, &nbsp; u<sub>char</sub> = &radic;<span class="sqrt"><span class="frac"><span>gL</span><span>K</span></span></span>, &nbsp; <span class="frac"><span>r</span><span>&delta;</span></span> = <span class="frac"><span>u</span><span>L + Ku<sup>2</sup>/g</span></span></p>
       <p class="var-list">K: understeer gradient (positive means understeer). W: axle weight. C<sub>&alpha;</sub>: axle cornering stiffness. u: speed. L: wheelbase. r/&delta;: steady-state yaw rate per unit steer angle at the road wheels.</p>
       <details class="working">
-        <summary>Show the working: nominal case and the wheelbase check</summary>
+        <summary>Show the working: nominal case</summary>
         <div class="working-body">
           <p>Convert the gradient to radians first: K = 1.251&nbsp;deg/g &times; &pi;/180 = 0.02183&nbsp;rad/g.</p>
           <p class="equation">u<sub>char</sub> = &radic;<span class="sqrt"><span class="frac"><span>9.81 &times; 2.0</span><span>0.02183</span></span></span> = 30.0&nbsp;m/s = 108&nbsp;km/h</p>
           <p class="equation">At 90&nbsp;km/h (25&nbsp;m/s): <span class="frac"><span>r</span><span>&delta;</span></span> = <span class="frac"><span>25</span><span>2.0 + 0.02183 &times; 25<sup>2</sup>/9.81</span></span> = 7.4&nbsp;s<sup>&minus;1</sup>, &nbsp; neutral steer: <span class="frac"><span>u</span><span>L</span></span> = <span class="frac"><span>25</span><span>2.0</span></span> = 12.5&nbsp;s<sup>&minus;1</sup></p>
-          <p>Rearranging u<sub>char</sub> gives L = Ku<sub>char</sub><sup>2</sup>/g. Each case should return the same wheelbase:</p>
-          <p class="equation">Low: <span class="frac"><span>0.03646 &times; (84/3.6)<sup>2</sup></span><span>9.81</span></span> = 2.02&nbsp;m &nbsp;&nbsp; Nominal: 2.00&nbsp;m &nbsp;&nbsp; Upper: <span class="frac"><span>0.01449 &times; (132/3.6)<sup>2</sup></span><span>9.81</span></span> = 1.99&nbsp;m</p>
-          <p>The small spread comes from rounding the characteristic speeds to whole km/h.</p>
         </div>
       </details>
     </section>
@@ -230,7 +227,7 @@
         </div>
       </details>
       <h3>End of life and conclusion</h3>
-      <p>Retreading, shredding for material recovery, energy recovery and pyrolysis all reduce the burden, but the literature shows end of life matters far less than production and use. So the biggest levers sit at concept stage: low rolling resistance and the tyre&rsquo;s materials.</p>
+      <p>Retreading, shredding for material recovery, energy recovery and pyrolysis all reduce the burden, but the literature shows end of life matters far less than production and use. The choices that matter most are made at concept stage: low rolling resistance and the tyre&rsquo;s materials.</p>
       <p class="note">Limits: the material split comes from a larger passenger-car tyre and the emission factors from published studies, not supplier data for this tyre; the production figure covers raw materials only; and end of life was reviewed but not quantified. Sources: Piotrowska et al. (2019), <em>Materials</em> 12(24), for the material split; Kokko (2016), greenhouse gas emissions from tyre production, Table 5-7, for the emission factors; Air Quality Expert Group (2019), non-exhaust emissions from road traffic; EMEP/EEA (2023), guidebook chapter 1.A.3.b.vi&ndash;vii, Tables 3-4 and 3-5 and equation 5, for tyre wear.</p>
     </section>
 

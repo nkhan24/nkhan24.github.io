@@ -185,7 +185,7 @@
           <ul class="card-points">
             <li>Deputy engineer of the six-person vehicle dynamics department in a team of 19; led failure mode avoidance and chaired team meetings</li>
             <li>Derived the per-wheel design load from laden mass, worst-case weight distribution and a 1.5 load factor, then selected tyre and wheel against ETRTO and UNECE requirements</li>
-            <li>Gave the ride engineer's handling model a cornering-stiffness range from two literature methods, up to ±30%, as there was no tyre test data</li>
+            <li>Estimated a cornering-stiffness range from two literature methods, up to ±30%, as there was no tyre test data, then ran handling cases in MATLAB with the ride modelling engineer</li>
           </ul>
           <p class="card-result"><strong>Result:</strong> Selected a 155/65&nbsp;R13&nbsp;73T tyre (365&nbsp;kg capacity, 10.6% above the 330&nbsp;kg design load) on an off-the-shelf 13&nbsp;×&nbsp;4.5 steel wheel.</p>
           <ul class="card-tools"><li>MATLAB/Simulink</li><li>IPG CarMaker</li><li>CATIA V5</li></ul>
@@ -282,24 +282,6 @@
 
       <h3 class="subsection-title">Personal projects</h3>
       <div class="card-grid">
-
-        <article class="card">
-            <img class="card-img card-img--drawing" src="assets/images/projects/quad-brake-split-adhesion.webp"
-               alt="Chart of maximum deceleration against front brake-force share on three road surfaces"
-               width="1600" height="1000" loading="lazy">
-          <p class="card-tag">Personal Project</p>
-          <h3 class="card-title">Quadricycle Concept Vehicle</h3>
-          <p class="card-meta">Excel, Python and FreeCAD · September 2026 &ndash; present</p>
-          <p class="card-summary">My own two-seat electric quadricycle, designed stage by stage with low, base and high cases at every step.</p>
-          <ul class="card-points">
-            <li>Built a component mass budget (690&nbsp;kg base laden), then sized tyres, hill-climb power and rear brakes from it</li>
-            <li>Showed front drive can't start on a 10% hill at 0.4 grip unless the centre of gravity is below 0.45&nbsp;m; the car is rear drive</li>
-            <li>First study: a Python brake balance model that agreed with theory within 0.02 percentage points</li>
-          </ul>
-          <p class="card-result"><strong>Result:</strong> A 10% climb at 30&nbsp;km/h needs 7.4&nbsp;kW, inside the motor's 11&nbsp;kW continuous rating. At high mass the battery voltage dips just below the inverter minimum, a case still to resolve.</p>
-          <ul class="card-tools"><li>Excel</li><li>Python</li><li>FreeCAD</li></ul>
-          <a class="card-link" href="projects/quadricycle-braking.html">View project &rarr;</a>
-        </article>
 
         <article class="card">
             <img class="card-img card-img--drawing" src="assets/images/projects/quarter-car-design-map.webp"
@@ -423,11 +405,6 @@
     <section id="about" class="section">
       <p class="eyebrow">About</p>
       <h2 class="section-title">Outside the day job</h2>
-
-      <div class="about-group">
-        <h3>Personal project: quadricycle concept vehicle</h3>
-        <p class="about-lead">I am designing a two-seat electric quadricycle from first principles, stage by stage, with hand calculations in Excel, a vehicle model in Python and a layout in FreeCAD. So far it covers the mass budget, tyres, hill climb and launch, motor and battery checks, and brakes. The aim is a driver-in-the-loop simulator on real public roads that predicts its ride, handling and powertrain behaviour: <a href="projects/quadricycle-braking.html">see the project</a>.</p>
-      </div>
 
       <div class="about-group">
         <h3>Student leadership</h3>
