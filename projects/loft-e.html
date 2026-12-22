@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LOFT-E Loft Leg Thermal Analysis | Naeem Khan</title>
-  <meta name="description" content="ENGR 445 group project with Cumbria Loft Boarding: ANSYS steady-state thermal simulation and U-value analysis of the LOFT-E raised loft leg. The report is published on the company's product page.">
+  <meta name="description" content="ENGR 445 group project with Cumbria Loft Boarding: SolidWorks model and ANSYS steady-state thermal simulation of the LOFT-E raised loft leg. The report is published on the company's product page.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LOFT-E Loft Leg Thermal Analysis | Naeem Khan">
-  <meta property="og:description" content="ENGR 445 group project with Cumbria Loft Boarding: ANSYS steady-state thermal simulation and U-value analysis of the LOFT-E raised loft leg. The report is published on the company's product page.">
+  <meta property="og:description" content="ENGR 445 group project with Cumbria Loft Boarding: SolidWorks model and ANSYS steady-state thermal simulation of the LOFT-E raised loft leg. The report is published on the company's product page.">
   <meta property="og:url" content="https://nkhan24.github.io/projects/loft-e.html">
   <meta property="og:image" content="https://nkhan24.github.io/assets/images/projects/loft-e-temperature.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
     <a class="back-link" href="../index.html#projects">&larr; All projects</a>
     <p class="eyebrow">MEng Industry Project · Lancaster University with Cumbria Loft Boarding · 2021 · Group of five</p>
     <h1 class="detail-title">LOFT-E Loft Leg Thermal Analysis</h1>
-    <p class="detail-lead">Simulating how much heat a steel loft-boarding leg lets through the insulation, and what it would take to meet building regulations.</p>
+    <p class="detail-lead">Simulating how heat travels through a steel loft-boarding leg and into the loft, and how much the leg material changes it.</p>
     <figure class="figure">
       <a href="../assets/images/projects/loft-e-temperature.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/loft-e-temperature.webp"
@@ -51,8 +51,8 @@
       <figcaption>Steady-state thermal result: 22&nbsp;&deg;C at the room ceiling, 2&nbsp;&deg;C at the loft floor. Click to open full size</figcaption>
     </figure>
     <ol class="highlight-list detail-figures">
-      <li><span class="hl-num">0.16</span><span class="hl-text">W/m&sup2;K: the U-value a loft ceiling has to meet. A steel leg pushed its local section to 0.25</span></li>
-      <li><span class="hl-num">&le;&nbsp;0.92</span><span class="hl-text">W/m&middot;K: the thermal conductivity a leg material would need to meet it</span></li>
+      <li><span class="hl-num">~14&nbsp;&deg;C</span><span class="hl-text">Largest temperature drop, between the room ceiling and the bottom saddle</span></li>
+      <li><span class="hl-num">7</span><span class="hl-text">Leg materials compared</span></li>
       <li><span class="hl-num">14</span><span class="hl-text">Mesh refinement steps, taking average element quality from 0.59 to 0.86</span></li>
       <li><span class="hl-num">252.6&nbsp;kg</span><span class="hl-text">Load on a single structural-steel leg before yield, from the group's stress analysis</span></li>
     </ol>
@@ -60,7 +60,8 @@
       <h2>The brief</h2>
       <p>LOFT-E is an adjustable steel leg that holds loft boarding above the insulation. Cumbria Loft Boarding, part of UK Loft Boarding Ltd, asked our group to find the leg's strength and thermal limits and suggest improvements, as physical testing had been postponed by COVID-19. Group of five, ENGR&nbsp;445 Leadership in Technology, Lancaster University, March 2021.</p>
       <p>The company now publishes our report on its <a href="https://lancasterloftboarding.co.uk/loft-e" target="_blank" rel="noopener">LOFT-E product page</a>.</p>
-      <p><strong>My part: the thermal analysis.</strong> The group split into a mechanical team and a thermal team.</p>
+      <p><strong>My part: the CAD and the thermal analysis.</strong> I built the leg in SolidWorks from the company's drawing, sharing the parts with a teammate. The group then split into two people on the mechanical side and three on the thermal side, and I worked on the thermal side.</p>
+      <p>The hardest part was keeping the teamwork consistent during the COVID-19 pandemic. We set our deadlines together as a group to stay on track.</p>
     </section>
     <section class="detail-section">
       <h2>Setting up the thermal model</h2>
@@ -75,7 +76,7 @@
     </figure>
       <ul class="detail-list">
         <li><strong>Boundary conditions</strong>: 22&nbsp;&deg;C at the ceiling, 2&nbsp;&deg;C at the loft floor, and a 5&nbsp;W heat flow on the ceiling face.</li>
-        <li><strong>Materials</strong>: steel leg (60.5&nbsp;W/m&middot;K), oak timber, plasterboard and insulation (0.044&nbsp;W/m&middot;K). The company never sent its material data, so the leg was modelled in a generic structural steel.</li>
+        <li><strong>Materials</strong>: steel leg (60.5&nbsp;W/m&middot;K), oak timber, plasterboard and insulation (0.044&nbsp;W/m&middot;K). We didn't have the company's own material data, so the leg was modelled in a generic structural steel.</li>
         <li><strong>Mesh</strong>: the default mesh was poor (average element quality 0.59). Over 14 refinement steps, using element sizing on the rod, saddles and timber and hex-dominant meshing, quality rose to 0.86, with skewness down from 0.51 to 0.21.</li>
       </ul>
     </section>
@@ -91,24 +92,12 @@
     </figure>
       <ul class="detail-list">
         <li>The steel rod is the main path for heat from the room into the loft, with the steepest temperature drop, about 14&nbsp;&deg;C, between the ceiling and the bottom saddle.</li>
-        <li>The temperature pattern stayed the same across a range of temperature differences, so the geometry, not the conditions, sets where heat is lost.</li>
+        <li>The temperature pattern stayed the same when we changed the temperature difference between the room and the loft.</li>
       </ul>
     </section>
     <section class="detail-section">
-      <h2>U-values and material choice</h2>
-      <p>A loft ceiling in an existing home needs a U-value of 0.16&nbsp;W/m&sup2;K or less. For one leg in a 0.6&nbsp;&times;&nbsp;1.2&nbsp;m section of loft, the insulation alone gives 0.148. Adding the steel leg raises it to 0.25. The same model was then run across a range of materials and thermal conductivities:</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Leg material</th><th>Thermal conductivity (W/m&middot;K)</th><th>U-value of the section (W/m&sup2;K)</th></tr></thead>
-          <tbody>
-            <tr><td>Structural steel</td><td>60.5</td><td>0.255</td></tr>
-            <tr><td>Stainless steel 316</td><td>14.58</td><td>0.224</td></tr>
-            <tr><td>Titanium alloy Ti-6Al-4V</td><td>7.19</td><td>0.203</td></tr>
-            <tr><td>Concrete</td><td>2.93</td><td>0.179</td></tr>
-            <tr><td>HDPE</td><td>0.48</td><td>0.154</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>Comparing materials</h2>
+      <p>I ran the same model with different leg materials to see which let the least heat through. Of the steels, stainless steel 316 kept the most heat in the room, because it conducts heat about four times less than structural steel (14.58 against 60.5&nbsp;W/m&middot;K). Plastics conduct far less again, but a plastic leg would need its strength checked.</p>
     <figure class="figure figure--chart">
       <a href="../assets/images/projects/loft-e-materials.webp" target="_blank" rel="noopener">
         <img src="../assets/images/projects/loft-e-materials.webp"
@@ -117,7 +106,6 @@
       </a>
       <figcaption>Temperature difference along the leg for each material. A larger difference means less heat reaches the loft. Click to open full size</figcaption>
     </figure>
-      <p>A curve fitted through the results (R&sup2;&nbsp;0.9999) shows the leg material needs a thermal conductivity of 0.92&nbsp;W/m&middot;K or less to meet 0.16. No metal does. Of the steels, stainless steel 316 kept the most heat in the room; a plastic leg would meet the target but would need its strength checked.</p>
     </section>
     <section class="detail-section">
       <h2>The mechanical side (group)</h2>
@@ -128,9 +116,13 @@
       </ul>
     </section>
     <section class="detail-section">
+      <h2>Looking back</h2>
+      <p>With hindsight, I would check the heat flow by hand before working out a U-value. Our report spread the average heat flux over the leg's whole footprint, but the heat has to pass through a 10&nbsp;mm rod. Worked out at the rod, the heat flow is about ten times lower. That puts a steel leg close to the 0.16&nbsp;W/m&sup2;K ceiling target instead of well over it, so I have left the report's U-values off this page.</p>
+    </section>
+    <section class="detail-section">
       <h2>What I'd do differently</h2>
       <ul class="detail-list">
-        <li>The marker pointed out that a full U-value comparison should also ask whether fewer legs would do, since the leg is conservatively sized for load.</li>
+        <li>Check whether fewer legs would do, as the marker suggested, since the leg is conservatively sized for load.</li>
         <li>Report the direction of thermal stress, not just equivalent stress: cooling at the top puts the rod in tension, which partly offsets the compressive load.</li>
         <li>Get the real material data from the company before modelling, and back the simulations with physical tests.</li>
       </ul>
